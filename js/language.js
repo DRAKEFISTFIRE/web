@@ -3,7 +3,7 @@ let currentLang = 'en';
 
 async function initLanguage() {
   try {
-    const res = await fetch('/js/cv.json');
+    const res = await fetch('https://drakefistfire.github.io/web/js/cv.json');
     translations = await res.json();
     const saved = localStorage.getItem('portfolio-lang') || 'en';
     applyLanguage(saved, false);
