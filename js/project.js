@@ -821,7 +821,7 @@ Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir 
       <div style="padding:16rem 8vw;text-align:center">
         <div style="font-family:var(--font-display);font-size:5rem;color:var(--red)">404</div>
         <p style="color:var(--muted);margin-top:1rem">Project not found.</p>
-        <a href="index.html" style="color:var(--red);font-family:var(--font-mono);font-size:.8rem;letter-spacing:.1em">← Back to portfolio</a>
+        <a href="portfolio.html" style="color:var(--red);font-family:var(--font-mono);font-size:.8rem;letter-spacing:.1em">← Back to portfolio</a>
       </div>`;
     return;
   }

@@ -1,4 +1,14 @@
 // ─────────────────────────────
+// PROJECT NAVIGATION (desktop cards + mobile accordion image)
+// ─────────────────────────────
+function goToProject(event, id) {
+  // Avoid double-firing when the click originated on a nested link
+  // (GitHub / Live Site) that already has its own destination.
+  if (event) event.stopPropagation();
+  window.location.href = 'project.html?id=' + id;
+}
+
+// ─────────────────────────────
 // CURSOR (ULTRA SMOOTH + LIGHT)
 // ─────────────────────────────
 const hamburgerBtn = document.getElementById("hamburgerBtn");
