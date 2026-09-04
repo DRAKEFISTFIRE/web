@@ -1,0 +1,49 @@
+{
+  "brand": "TechToJob",
+
+  "discordUrl": "https://discord.gg/W2dhUs3wa",
+
+  "githubUrl": "https://github.com/",
+
+  "stats": [
+    {
+      "value": "100%",
+      "label": "gratis para candidatos"
+    },
+    {
+      "value": "4",
+      "label": "pilares de la comunidad"
+    },
+    {
+      "value": "1×/mes",
+      "label": "torneos por especialidad"
+    }
+  ],
+
+  "pillars": [
+    {
+      "number": "01",
+      "title": "Torneos mensuales",
+      "text": "Demuestra lo que sabes haciendo. Retos por especialidad para construir portfolio y ganar visibilidad.",
+      "icon": "⚡"
+    },
+    {
+      "number": "02",
+      "title": "Ofertas dentro",
+      "text": "Empresas de tecnología publican oportunidades directamente donde ya está el talento.",
+      "icon": "◈"
+    },
+    {
+      "number": "03",
+      "title": "Publícate tú mismo",
+      "text": "Crea un perfil visible, enseña tu trabajo y deja que las empresas te encuentren.",
+      "icon": "✦"
+    },
+    {
+      "number": "04",
+      "title": "Networking real",
+      "text": "Conecta con gente del sector, comparte conocimiento y abre puertas sin hacer ruido.",
+      "icon": "◎"
+    }
+  ]
+}
