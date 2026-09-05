@@ -1,163 +1,133 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="description"
-    content="TechToJob conecta talento tech con oportunidades reales: ofertas curadas, retos técnicos y una comunidad activa."
-  >
+<title>TechToJob — Únete a la comunidad tech</title>
+<meta
+  name="description"
+  content="TechToJob es la comunidad donde el talento tech compite, se publica a sí mismo y encuentra empresas que contratan. Gratis para quien busca trabajo. Únete al Discord."
+>
+<meta name="theme-color" content="#2f3436">
 
-  <meta name="theme-color" content="#2f3436">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap"
+  rel="stylesheet"
+>
 
-  <title>TechToJob — Tu próximo sí empieza haciendo</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <link rel="stylesheet" href="css/techtojob.css">
+<link rel="stylesheet" href="css/techtojob.css">
 </head>
-
 <body>
 
-  <a class="skip-link" href="#main">Saltar al contenido</a>
+<a class="skip-link" href="#main">Saltar al contenido</a>
 
-  <div class="noise" aria-hidden="true"></div>
+<!-- ============================= NAVBAR ============================= -->
+<header class="site-header" id="site-header">
+  <nav class="navbar container" aria-label="Navegación principal">
 
-  <!-- NAVBAR -->
-  <header class="site-header" id="site-header">
+    <a href="#inicio" class="brand" aria-label="TechToJob, inicio">
+      <img src="assets/logo.svg" alt="" class="brand-mark" width="24" height="24">
+      <span>Tech<span>To</span>Job</span>
+    </a>
 
-    <nav class="navbar container" aria-label="Navegación principal">
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+      aria-label="Abrir menú"
+    >
+      <span></span><span></span><span></span>
+    </button>
 
-      <a href="#inicio" class="brand" aria-label="TechToJob, inicio">
-        <span class="brand-mark" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        <span>Tech<span>To</span>Job</span>
-      </a>
+    <div class="nav-menu" id="nav-menu">
+      <a href="#que-es">Qué es</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#newsletter">Newsletter</a>
 
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-        aria-label="Abrir menú"
+      <a
+        class="nav-cta"
+        href="https://discord.com/"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+        Unirme al Discord <span aria-hidden="true">↗</span>
+      </a>
+    </div>
 
-      <div class="nav-menu" id="nav-menu">
+  </nav>
+</header>
 
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#ofertas">Ofertas</a>
-        <a href="#areas">Áreas</a>
-        <a href="#torneos">Torneos</a>
-        <a href="#empresas">Empresas</a>
-        <a href="#newsletter">Newsletter</a>
 
-        <div class="nav-menu__actions">
-          <a class="nav-login" href="/login">Iniciar sesión</a>
+<main id="main">
 
-          <a class="nav-cta" href="/register">
-            Crear cuenta
-          </a>
+  <!-- ============================= HERO ============================= -->
+  <section class="hero container" id="inicio">
 
-          <a
-            class="nav-cta nav-cta--ghost"
-            href="https://discord.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Discord <span>↗</span>
-          </a>
-        </div>
+    <img src="assets/logo.svg" alt="" aria-hidden="true" class="hero-watermark">
 
+    <div class="hero-copy reveal">
+
+      <div class="eyebrow">
+        <span class="pulse" aria-hidden="true"></span>
+        100% gratis para quien busca trabajo
       </div>
 
-    </nav>
+      <h1>
+        El talento tech
+        <br>
+        <em>se demuestra</em>,
+        <br>
+        no se aplica.
+      </h1>
 
-  </header>
+      <p class="hero-text">
+        TechToJob es la comunidad donde compites en retos técnicos,
+        publicas tu trabajo y dejas que las empresas te encuentren a ti,
+        en vez de mandar el mismo CV cien veces.
+      </p>
 
+      <div class="hero-actions">
+        <a
+          class="button button-primary"
+          href="https://discord.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Unirme al Discord <span aria-hidden="true">↗</span>
+        </a>
+        <a class="button button-ghost" href="#que-es">
+          Ver cómo funciona <span aria-hidden="true">↓</span>
+        </a>
+      </div>
 
-  <main id="main">
-
-    <!-- HERO -->
-    <section class="hero container" id="inicio">
-
-      <div class="hero-copy reveal">
-
-        <div class="eyebrow">
-          <span class="pulse"></span>
-          Comunidad tech · gratis para candidatos
+      <div class="trust-row">
+        <div class="avatar-stack" aria-hidden="true">
+          <span>J</span><span>M</span><span>A</span><span>+</span>
         </div>
-
-        <h1>
-          Tu próximo
+        <p>
+          Gente construyendo
           <br>
-          <em>sí</em> empieza
-          <br>
-          haciendo.
-        </h1>
-
-        <p class="hero-text">
-          TechToJob conecta talento tech con oportunidades reales:
-          ofertas curadas, retos por especialidad y una comunidad que
-          te ve trabajar antes de que apliques.
+          <strong>su siguiente oportunidad.</strong>
         </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="#ofertas">
-            Ver ofertas abiertas <span>→</span>
-          </a>
-
-          <a class="button button-ghost" href="#como-funciona">
-            Descubre cómo funciona <span>↓</span>
-          </a>
-        </div>
-
-        <div class="trust-row">
-          <div class="avatar-stack" aria-hidden="true">
-            <span>J</span>
-            <span>M</span>
-            <span>A</span>
-            <span>+</span>
-          </div>
-          <p>
-            Gente construyendo
-            <br>
-            <strong>su siguiente oportunidad.</strong>
-          </p>
-        </div>
-
       </div>
 
+    </div>
 
-      <!-- VISUAL HERO -->
-      <div class="hero-visual reveal reveal-delay">
+    <div class="hero-visual reveal reveal-delay">
+      <div class="orb orb-one" aria-hidden="true"></div>
+      <div class="orb orb-two" aria-hidden="true"></div>
 
-        <div class="orb orb-one"></div>
-        <div class="orb orb-two"></div>
+      <div class="code-card" id="code-card">
+        <div class="window-bar">
+          <span></span><span></span><span></span>
+          <b>techtojob/perfil</b>
+        </div>
 
-        <div class="code-card" id="code-card">
-
-          <div class="window-bar">
-            <span></span>
-            <span></span>
-            <span></span>
-            <b>techtojob/perfil</b>
-          </div>
-
-          <pre><code><span class="c-purple">const</span> <span class="c-white">nextMove</span> = {
+        <pre><code><span class="c-purple">const</span> <span class="c-white">nextMove</span> = {
   <span class="c-blue">skill</span>: <span class="c-green">"Frontend"</span>,
   <span class="c-blue">community</span>: <span class="c-green">"TechToJob"</span>,
   <span class="c-blue">status</span>: <span class="c-orange">"building"</span>
@@ -165,312 +135,212 @@
 
 <span class="c-purple">await</span> <span class="c-white">nextMove</span>.<span class="c-blue">connect</span>();</code></pre>
 
-          <div class="terminal-line">
-            <span class="terminal-dot"></span>
-            buscando tu próxima oportunidad
-            <span class="cursor"></span>
-          </div>
-
+        <div class="terminal-line">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          buscando tu próxima oportunidad
+          <span class="cursor" aria-hidden="true"></span>
         </div>
-
-        <div class="floating-card float-top">
-          <span class="mini-icon">✦</span>
-          <div>
-            <small>Nuevo torneo</small>
-            <strong>Frontend · #02</strong>
-          </div>
-          <b>LIVE</b>
-        </div>
-
-        <div class="floating-card float-bottom">
-          <span class="mini-avatar">M</span>
-          <div>
-            <small>Match encontrado</small>
-            <strong>María ↔ DataForge</strong>
-          </div>
-          <span class="match">98%</span>
-        </div>
-
       </div>
 
-    </section>
-
-
-    <!-- STATS -->
-    <section class="stats container reveal" aria-label="Datos de TechToJob">
-
-      <div class="stat">
-        <strong>1.240+</strong>
-        <span>ofertas activas</span>
+      <div class="floating-card float-top" aria-hidden="true">
+        <span class="mini-icon">✦</span>
+        <div><small>Nuevo torneo</small><strong>Frontend · mensual</strong></div>
       </div>
 
-      <div class="stat">
-        <strong>180+</strong>
-        <span>empresas verificadas</span>
+      <div class="floating-card float-bottom" aria-hidden="true">
+        <span class="mini-avatar">M</span>
+        <div><small>Match encontrado</small><strong>María ↔ DataForge</strong></div>
+        <span class="match">98%</span>
       </div>
+    </div>
 
+  </section>
+
+
+  <!-- ============================= PROBLEMA ============================= -->
+  <section class="intro container reveal" id="que-es">
+    <div class="section-kicker">Qué es TechToJob</div>
+
+    <div>
+      <h2>
+        Buscar trabajo en tech
+        <br>
+        <span>no debería ser un trabajo.</span>
+      </h2>
+
+      <p>
+        Hay talento. Hay empresas. Hay comunidad. Pero demasiadas veces
+        están separadas: perfiles invisibles, ofertas dispersas y
+        procesos que no cuentan nada de lo que sabes hacer. TechToJob
+        junta las tres cosas en un mismo sitio, gratis para quien busca
+        trabajo, y deja que tu forma de trabajar hable antes que tu CV.
+      </p>
+
+      <div class="merge-diagram" aria-hidden="true">
+        <div class="merge-diagram__row">
+          <span class="merge-chip">Talento</span>
+          <span class="merge-chip">Empresas</span>
+          <span class="merge-chip">Comunidad</span>
+        </div>
+        <div class="merge-diagram__lines">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="merge-diagram__result">TechToJob</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================= PILARES ============================= -->
+  <section class="pillars container" id="pilares" aria-labelledby="pillars-title">
+
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">Las cuatro patas</div>
+        <h2 id="pillars-title">
+          Cuatro formas
+          <br>
+          <span>de avanzar.</span>
+        </h2>
+      </div>
+      <p>No necesitas encajar en un proceso tradicional. Entra, participa y encuentra tu manera de crecer.</p>
+    </div>
+
+    <div class="pillar-grid">
+
+      <article class="pillar reveal">
+        <div class="pillar__top">
+          <span class="pillar-icon" aria-hidden="true">⚡</span>
+          <span class="pillar-number" aria-hidden="true">01</span>
+        </div>
+        <h3>Torneos mensuales por especialidad</h3>
+        <p>Demuestra lo que sabes haciendo. Retos por especialidad para construir portfolio y ganar visibilidad.</p>
+      </article>
+
+      <article class="pillar reveal">
+        <div class="pillar__top">
+          <span class="pillar-icon" aria-hidden="true">◈</span>
+          <span class="pillar-number" aria-hidden="true">02</span>
+        </div>
+        <h3>Empresas publicando ofertas dentro de la comunidad</h3>
+        <p>Empresas de tecnología publican oportunidades directamente donde ya está el talento.</p>
+      </article>
+
+      <article class="pillar reveal">
+        <div class="pillar__top">
+          <span class="pillar-icon" aria-hidden="true">✦</span>
+          <span class="pillar-number" aria-hidden="true">03</span>
+        </div>
+        <h3>Publícate tú mismo</h3>
+        <p>Tu perfil visible para que las empresas te encuentren, sin esperar a que abran un proceso.</p>
+      </article>
+
+      <article class="pillar reveal">
+        <div class="pillar__top">
+          <span class="pillar-icon" aria-hidden="true">◎</span>
+          <span class="pillar-number" aria-hidden="true">04</span>
+        </div>
+        <h3>Networking con gente del sector</h3>
+        <p>Conecta con gente del sector, comparte conocimiento y abre puertas sin hacer ruido.</p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ============================= PRUEBA / GRATIS ============================= -->
+  <section class="stats-wrap container reveal">
+    <div class="stats" aria-label="Datos de TechToJob">
       <div class="stat">
-        <strong>4</strong>
+        <strong data-count-to="100" data-suffix="%">0%</strong>
+        <span>gratis para quien busca trabajo</span>
+      </div>
+      <div class="stat">
+        <strong data-count-to="4">0</strong>
         <span>pilares de la comunidad</span>
       </div>
-
+      <div class="stat">
+        <strong>1×/mes</strong>
+        <span>torneos por especialidad</span>
+      </div>
       <div class="stat stat-highlight">
         <span>Hecho para</span>
         <strong>gente que hace.</strong>
       </div>
-
-    </section>
-
-
-    <!-- PROBLEMA -->
-    <section class="intro container reveal" id="como-funciona">
-
-      <div class="section-kicker">01 / El problema</div>
-
-      <div>
-        <h2>
-          Buscar trabajo en tech
-          <br>
-          <span>no debería ser un trabajo.</span>
-        </h2>
-
-        <p>
-          Hay talento. Hay empresas. Hay comunidad. Pero demasiadas
-          veces están separadas. TechToJob crea un punto de encuentro
-          donde tu trabajo habla antes que tu CV.
-        </p>
-      </div>
-
-    </section>
+    </div>
+  </section>
 
 
-    <!-- PILARES -->
-    <section class="pillars container" id="pilares" aria-labelledby="pillars-title">
+  <!-- ============================= CTA DISCORD ============================= -->
+  <section class="discord-cta container reveal" id="discord">
+    <div class="discord-cta-inner">
+      <div class="section-kicker">Tu sitio te espera</div>
 
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">02 / El ecosistema</div>
-          <h2 id="pillars-title">
-            Cuatro formas
+      <div class="discord-cta-main">
+        <div class="discord-cta-copy">
+          <h2>
+            Deja de buscar solo.
             <br>
-            <span>de avanzar.</span>
+            <span>Construye con otros.</span>
           </h2>
-        </div>
-
-        <p>
-          No necesitas encajar en un proceso tradicional. Entra,
-          participa y encuentra tu manera de crecer.
-        </p>
-      </div>
-
-      <div class="pillar-grid">
-
-        <article class="pillar reveal">
-          <span class="pillar-number">01</span>
-          <div class="pillar-icon">⚡</div>
-          <h3>Torneos mensuales</h3>
-          <p>Demuestra lo que sabes haciendo. Retos por especialidad para construir portfolio y ganar visibilidad.</p>
-        </article>
-
-        <article class="pillar reveal">
-          <span class="pillar-number">02</span>
-          <div class="pillar-icon">◈</div>
-          <h3>Ofertas dentro</h3>
-          <p>Empresas de tecnología publican oportunidades directamente donde ya está el talento.</p>
-        </article>
-
-        <article class="pillar reveal">
-          <span class="pillar-number">03</span>
-          <div class="pillar-icon">✦</div>
-          <h3>Publícate tú mismo</h3>
-          <p>Crea un perfil visible, enseña tu trabajo y deja que las empresas te encuentren.</p>
-        </article>
-
-        <article class="pillar reveal">
-          <span class="pillar-number">04</span>
-          <div class="pillar-icon">◎</div>
-          <h3>Networking real</h3>
-          <p>Conecta con gente del sector, comparte conocimiento y abre puertas sin hacer ruido.</p>
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- OFERTAS -->
-    <section class="jobs container" id="ofertas">
-
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">03 / Ofertas</div>
-          <h2>Ofertas <span>destacadas.</span></h2>
-        </div>
-        <p>Empleo y prácticas filtrados por tu especialidad, no por palabras clave genéricas.</p>
-      </div>
-
-      <article class="featured-job reveal">
-        <div class="featured-job-body">
-          <span class="featured-job-eyebrow">Oferta destacada</span>
-          <h3>Senior Backend Engineer</h3>
-          <p class="featured-job-meta">DataForge · Remoto · España · 38.000 € – 48.000 €</p>
-          <p class="featured-job-desc">
-            Equipo de 6 personas construyendo el motor de recomendaciones.
-            Proceso de 3 fases: prueba técnica asíncrona, entrevista con
-            el equipo y oferta en menos de 10 días.
+          <p>
+            El Discord de TechToJob es donde pasa todo: torneos, ofertas,
+            feedback de la comunidad y gente dispuesta a echarte una mano.
+            Entrar es gratis y toma diez segundos.
           </p>
-          <div class="featured-job-stack">
-            <span>Node.js</span>
-            <span>PostgreSQL</span>
-            <span>AWS</span>
-          </div>
-          <a href="/ofertas/senior-backend-dataforge" class="button button-primary">
-            Ver oferta completa <span>→</span>
+
+          <a
+            class="button button-dark"
+            href="https://discord.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Unirme al Discord <span aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <div class="featured-job-mark" aria-hidden="true">
-          <svg viewBox="0 0 120 120" class="brand-glyph">
-            <path d="M20 20 L58 62 L58 100" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
-            <path d="M100 20 L58 62" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
-          </svg>
-        </div>
-      </article>
+        <div class="discord-widget" aria-hidden="true">
+          <div class="discord-widget__header">
+            <span class="discord-widget__dot"></span>
+            techtojob · servidor
+          </div>
 
-      <div class="job-filters" id="job-filters" role="group" aria-label="Filtrar ofertas por categoría">
-        <button type="button" class="job-filter-chip is-active" data-filter="Todas">Todas</button>
-        <button type="button" class="job-filter-chip" data-filter="Desarrollo">Desarrollo</button>
-        <button type="button" class="job-filter-chip" data-filter="Ciberseguridad">Ciberseguridad</button>
-        <button type="button" class="job-filter-chip" data-filter="IA y datos">IA y datos</button>
-        <button type="button" class="job-filter-chip" data-filter="DevOps">DevOps</button>
-      </div>
+          <ul class="discord-widget__channels">
+            <li># torneos</li>
+            <li># ofertas</li>
+            <li># muestra-tu-trabajo</li>
+            <li># ayuda-general</li>
+          </ul>
 
-      <div class="job-list" id="job-list" aria-live="polite">
-        <!-- Generado por js/techtojob.js a partir de JOBS -->
-      </div>
-
-      <a href="#ofertas" class="section-link">Ver todas las ofertas →</a>
-
-    </section>
-
-
-    <!-- ÁREAS -->
-    <section class="categories container reveal" id="areas">
-
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">04 / Áreas</div>
-          <h2>Encuentra <span>tu área.</span></h2>
-        </div>
-        <p>Oportunidades en diferentes ramas de la informática y tecnología.</p>
-      </div>
-
-      <div class="category-grid">
-        <div class="category-block">
-          <h3>Desarrollo</h3>
-          <p>Frontend, backend, móvil y software.</p>
-        </div>
-        <div class="category-block">
-          <h3>Ciberseguridad</h3>
-          <p>Seguridad, pentesting y análisis.</p>
-        </div>
-        <div class="category-block">
-          <h3>Sistemas y redes</h3>
-          <p>Infraestructura, servidores y redes.</p>
-        </div>
-        <div class="category-block">
-          <h3>IA y datos</h3>
-          <p>Inteligencia artificial, datos y machine learning.</p>
-        </div>
-        <div class="category-block">
-          <h3>DevOps</h3>
-          <p>Cloud, automatización y despliegues.</p>
-        </div>
-        <div class="category-block">
-          <h3>Soporte</h3>
-          <p>Soporte técnico y administración.</p>
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- TORNEO -->
-    <section class="tournament container reveal" id="torneos">
-
-      <div class="tournament-inner">
-
-        <div class="section-kicker">05 / Próximo movimiento</div>
-
-        <div class="tournament-main">
-          <div>
-            <div class="live-label">
-              <span></span>
-              TORNEO #02 · EN MARCHA
+          <div class="discord-widget__footer">
+            <div class="avatar-stack">
+              <span>J</span><span>M</span><span>A</span><span>+</span>
             </div>
-
-            <h2>
-              Haz algo que
-              <br>
-              <span>merezca ser visto.</span>
-            </h2>
-
-            <p>
-              Retos mensuales por especialidad. Construye algo real,
-              enséñalo a la comunidad y conviértelo en una oportunidad.
-            </p>
+            <span class="discord-widget__count">+120 en línea</span>
           </div>
-
-          <a class="button button-dark" href="#torneos">
-            Quiero participar <span>↗</span>
-          </a>
         </div>
-
-        <div class="marquee" aria-hidden="true">
-          <span>
-            BUILD · SHARE · CONNECT · GET HIRED ·
-            BUILD · SHARE · CONNECT · GET HIRED ·
-            BUILD · SHARE · CONNECT · GET HIRED ·
-          </span>
-        </div>
-
       </div>
 
-    </section>
-
-
-    <!-- EMPRESAS -->
-    <section class="companies container reveal" id="empresas">
-
-      <div class="section-heading">
-        <div>
-          <div class="section-kicker">06 / Empresas</div>
-          <h2>Empresas <span>contratando.</span></h2>
-        </div>
-        <p>Startups y compañías tech que ya reclutan dentro de la plataforma.</p>
+      <div class="marquee" aria-hidden="true">
+        <span>BUILD · SHARE · CONNECT · GET HIRED · BUILD · SHARE · CONNECT · GET HIRED · BUILD · SHARE · CONNECT · GET HIRED ·</span>
       </div>
-
-      <div class="company-grid" id="company-grid">
-        <!-- Generado por js/techtojob.js a partir de COMPANIES -->
-      </div>
-
-    </section>
+    </div>
+  </section>
 
 
-    <!-- NEWSLETTER -->
-    <section class="newsletter container reveal" id="newsletter">
+  <!-- ============================= NEWSLETTER ============================= -->
+  <section class="newsletter container reveal" id="newsletter">
+    <div class="newsletter-inner">
 
       <div class="newsletter-copy">
-        <div class="section-kicker">07 / Mantente cerca</div>
+        <span class="newsletter-icon" aria-hidden="true">✉</span>
+        <div class="section-kicker">Mantente cerca</div>
         <h2>
           Las oportunidades
           <br>
           <span>no avisan dos veces.</span>
         </h2>
-        <p>
-          Noticias de la comunidad, nuevos torneos y oportunidades
-          seleccionadas. Sin spam. Solo lo que importa.
-        </p>
+        <p>Noticias de la comunidad, nuevos torneos y oportunidades seleccionadas. Sin spam. Solo lo que importa.</p>
       </div>
 
       <form class="newsletter-form" id="newsletter-form" novalidate>
@@ -485,7 +355,7 @@
             placeholder="tu@email.com"
             required
           >
-          <button type="submit">Suscribirme <span>→</span></button>
+          <button type="submit">Suscribirme <span aria-hidden="true">→</span></button>
         </div>
 
         <p class="form-note" id="form-note" role="status">
@@ -493,60 +363,39 @@
         </p>
       </form>
 
-    </section>
+    </div>
+  </section>
 
-  </main>
+</main>
 
 
-  <!-- FOOTER -->
-  <footer class="footer">
+<!-- ============================= FOOTER ============================= -->
+<footer class="footer">
+  <div class="container footer-top">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo.svg" alt="" class="brand-mark" width="24" height="24">
+      <span>Tech<span>To</span>Job</span>
+    </a>
 
-    <div class="container footer-top">
+    <p>El talento tech encuentra su sitio.</p>
 
-      <a class="brand" href="#inicio">
-        <span class="brand-mark" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
-        <span>Tech<span>To</span>Job</span>
+    <a class="footer-discord" href="https://discord.com/" target="_blank" rel="noopener noreferrer">
+      Discord <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© <span id="year"></span> TechToJob</span>
+    <span>
+      Diseñada por
+      <a href="https://github.com/tu-usuario" target="_blank" rel="noopener noreferrer">
+        Tu Nombre · GitHub ↗
       </a>
-
-      <p>El talento tech encuentra su sitio.</p>
-
-      <a
-        class="footer-discord"
-        href="https://discord.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Discord <span>↗</span>
-      </a>
-
-    </div>
-
-    <div class="container footer-links">
-      <a href="#ofertas">Ofertas</a>
-      <a href="#torneos">Torneos</a>
-      <a href="#areas">Áreas</a>
-      <a href="#empresas">Empresas</a>
-      <a href="/privacidad">Privacidad</a>
-      <a href="/terminos">Términos</a>
-    </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> TechToJob</span>
-      <span>
-        Diseñada por
-        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-          tu nombre · GitHub ↗
-        </a>
-      </span>
-    </div>
-
-  </footer>
+    </span>
+  </div>
+</footer>
 
 
-  <script src="js/techtojob.js" defer></script>
+<script src="js/techtojob.js" defer></script>
 </body>
 </html>

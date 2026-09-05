@@ -1,134 +1,13 @@
 (() => {
   "use strict";
 
-  /*
-   * =========================================
-   * DOM HELPERS
-   * =========================================
-   */
-
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
 
-  /*
-   * =========================================
-   * DATOS (en un proyecto real vendrían de una API)
-   * =========================================
-   */
-
-  const JOBS = [
-    { id: "j1", role: "Frontend Developer", company: "Tech Company", location: "Madrid", mode: "Remoto", category: "Desarrollo" },
-    { id: "j2", role: "Backend Developer", company: "Nordic Startup", location: "Barcelona", mode: "Híbrido", category: "Desarrollo" },
-    { id: "j3", role: "Cybersecurity Analyst", company: "Security Corp", location: "Valencia", mode: "Presencial", category: "Ciberseguridad" },
-    { id: "j4", role: "ML Engineer", company: "DataForge", location: "Remoto", mode: "Remoto", category: "IA y datos" },
-    { id: "j5", role: "DevOps Engineer", company: "CloudNine", location: "Málaga", mode: "Híbrido", category: "DevOps" },
-    { id: "j6", role: "React Native Developer", company: "Mobilia", location: "Barcelona", mode: "Remoto", category: "Desarrollo" },
-  ];
-
-  const COMPANIES = [
-    { name: "Tech Company", sector: "Software", openings: 12 },
-    { name: "Security Corp", sector: "Ciberseguridad", openings: 5 },
-    { name: "DataForge", sector: "IA y datos", openings: 8 },
-    { name: "CloudNine", sector: "Cloud y DevOps", openings: 4 },
-    { name: "Mobilia", sector: "Apps móviles", openings: 3 },
-    { name: "Nordic Startup", sector: "Fintech", openings: 6 },
-  ];
-
-  function monogramFor(name) {
-    const words = name.split(" ").filter(Boolean);
-    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-    return (words[0][0] + words[1][0]).toUpperCase();
-  }
-
-
-  /*
-   * =========================================
-   * RENDER: OFERTAS + FILTROS
-   * =========================================
-   */
-
-  const jobList = $("#job-list");
-  const jobFilters = $("#job-filters");
-  let activeFilter = "Todas";
-
-  function renderJobs() {
-    if (!jobList) return;
-
-    const jobs =
-      activeFilter === "Todas"
-        ? JOBS
-        : JOBS.filter((job) => job.category === activeFilter);
-
-    if (jobs.length === 0) {
-      jobList.innerHTML = `<p class="job-list-empty">No hay ofertas en esta categoría todavía.</p>`;
-      return;
-    }
-
-    jobList.innerHTML = jobs
-      .map(
-        (job) => `
-          <a href="/ofertas/${job.id}" class="job-row">
-            <span class="job-row-logo">${monogramFor(job.company)}</span>
-            <span class="job-row-body">
-              <h3>${job.role}</h3>
-              <p>${job.company} · ${job.location}</p>
-            </span>
-            <span class="job-row-mode">${job.mode}</span>
-            <span class="job-row-arrow" aria-hidden="true">→</span>
-          </a>
-        `
-      )
-      .join("");
-  }
-
-  jobFilters?.addEventListener("click", (event) => {
-    const chip = event.target.closest(".job-filter-chip");
-    if (!chip) return;
-
-    activeFilter = chip.dataset.filter;
-
-    $$(".job-filter-chip", jobFilters).forEach((el) => {
-      el.classList.toggle("is-active", el === chip);
-    });
-
-    renderJobs();
-  });
-
-  renderJobs();
-
-
-  /*
-   * =========================================
-   * RENDER: EMPRESAS
-   * =========================================
-   */
-
-  const companyGrid = $("#company-grid");
-
-  function renderCompanies() {
-    if (!companyGrid) return;
-
-    companyGrid.innerHTML = COMPANIES.map(
-      (company) => `
-        <article class="company-card">
-          <span class="company-logo">${monogramFor(company.name)}</span>
-          <h3>${company.name}</h3>
-          <p>${company.sector}</p>
-          <span class="company-openings">${company.openings} ofertas abiertas</span>
-        </article>
-      `
-    ).join("");
-  }
-
-  renderCompanies();
-
-
-  /*
-   * =========================================
-   * MOBILE NAVIGATION
-   * =========================================
-   */
+  /* ===================================================================
+     NAVEGACIÓN MÓVIL
+     =================================================================== */
 
   const navToggle = $(".nav-toggle");
   const navMenu = $(".nav-menu");
@@ -152,11 +31,9 @@
   });
 
 
-  /*
-   * =========================================
-   * SCROLL REVEAL
-   * =========================================
-   */
+  /* ===================================================================
+     REVEAL AL HACER SCROLL
+     =================================================================== */
 
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
@@ -172,11 +49,9 @@
   $$(".reveal").forEach((element) => revealObserver.observe(element));
 
 
-  /*
-   * =========================================
-   * NEWSLETTER
-   * =========================================
-   */
+  /* ===================================================================
+     NEWSLETTER (validación visual — el reto no exige backend)
+     =================================================================== */
 
   const newsletterForm = $("#newsletter-form");
   const emailInput = $("#email");
@@ -195,28 +70,66 @@
       return;
     }
 
-    // El reto no necesita backend: solo mostramos el estado visual.
     formNote.textContent = "¡Listo! Te has apuntado a la newsletter.";
     formNote.classList.add("success");
     newsletterForm.reset();
   });
 
 
-  /*
-   * =========================================
-   * DYNAMIC YEAR
-   * =========================================
-   */
+  /* ===================================================================
+     AÑO DINÁMICO EN EL FOOTER
+     =================================================================== */
 
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 
-  /*
-   * =========================================
-   * HEADER SCROLL STATE
-   * =========================================
-   */
+  /* ===================================================================
+     CONTADOR ANIMADO EN LAS STATS
+     =================================================================== */
+
+  const countElements = $$("[data-count-to]");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function animateCount(element) {
+    const target = Number(element.dataset.countTo);
+    const suffix = element.dataset.suffix || "";
+
+    if (prefersReducedMotion || Number.isNaN(target)) {
+      element.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1200;
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const countObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 }
+  );
+
+  countElements.forEach((element) => countObserver.observe(element));
+
+
+  /* ===================================================================
+     NAVBAR: ESTADO AL HACER SCROLL
+     =================================================================== */
 
   const header = $("#site-header");
   let ticking = false;
@@ -240,15 +153,16 @@
   updateHeader();
 
 
-  /*
-   * =========================================
-   * CODE CARD TILT
-   * =========================================
-   * Solo se activa en dispositivos que soportan hover real.
-   */
+  /* ===================================================================
+     INTERACCIONES SOLO PARA DISPOSITIVOS CON HOVER REAL
+     (tilt del code-card + parallax sutil del glow del hero)
+     =================================================================== */
 
   const canHover = window.matchMedia("(hover: hover)").matches;
   const codeCard = $("#code-card");
+  const heroSection = $(".hero");
+  const orbOne = $(".orb-one");
+  const orbTwo = $(".orb-two");
 
   if (canHover && codeCard) {
     codeCard.addEventListener("mousemove", (event) => {
@@ -264,6 +178,22 @@
 
     codeCard.addEventListener("mouseleave", () => {
       codeCard.style.transform = "perspective(1000px) rotateY(-8deg) rotateX(3deg)";
+    });
+  }
+
+  if (canHover && heroSection && orbOne && orbTwo) {
+    heroSection.addEventListener("mousemove", (event) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+      orbOne.style.transform = `translate(${x * 24}px, ${y * 24}px)`;
+      orbTwo.style.transform = `translate(${x * -18}px, ${y * -18}px)`;
+    });
+
+    heroSection.addEventListener("mouseleave", () => {
+      orbOne.style.transform = "translate(0, 0)";
+      orbTwo.style.transform = "translate(0, 0)";
     });
   }
 })();
