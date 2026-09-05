@@ -22,6 +22,48 @@
 </head>
 <body>
 
+<!-- Sprite de iconos: se definen una sola vez y se reutilizan con <use>,
+     así ningún icono repetido añade peso extra al documento. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24">
+      <rect x="3" y="8" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M3 13h18" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-network" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="2.2" fill="currentColor"/>
+      <circle cx="18" cy="6" r="2.2" fill="currentColor"/>
+      <circle cx="12" cy="18" r="2.2" fill="currentColor"/>
+      <path d="M7.8 7.2 10.4 16M16.2 7.2 13.6 16M8.2 6h7.6" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2c.6 4 3 6.4 7 7-4 .6-6.4 3-7 7-.6-4-3-6.4-7-7 4-.6 6.4-3 7-7Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m4 12 6 6 10-12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
 <a class="skip-link" href="#main">Saltar al contenido</a>
 
 <!-- ============================= NAVBAR ============================= -->
@@ -29,8 +71,7 @@
   <nav class="navbar container" aria-label="Navegación principal">
 
     <a href="#inicio" class="brand" aria-label="TechToJob, inicio">
-      <img src="assets/logo.svg" alt="" class="brand-mark" width="24" height="24">
-      <span>Tech<span>To</span>Job</span>
+      <img src="images/logotechtojob.png" alt="" class="brand-mark" width="100" height="30">
     </a>
 
     <button
@@ -46,6 +87,9 @@
     <div class="nav-menu" id="nav-menu">
       <a href="#que-es">Qué es</a>
       <a href="#pilares">Pilares</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#proximo-torneo">Torneos</a>
+      <a href="#faq">FAQ</a>
       <a href="#newsletter">Newsletter</a>
 
       <a
@@ -143,7 +187,7 @@
       </div>
 
       <div class="floating-card float-top" aria-hidden="true">
-        <span class="mini-icon">✦</span>
+        <span class="mini-icon"><svg class="icon"><use href="#icon-spark"></use></svg></span>
         <div><small>Nuevo torneo</small><strong>Frontend · mensual</strong></div>
       </div>
 
@@ -210,7 +254,7 @@
 
       <article class="pillar reveal">
         <div class="pillar__top">
-          <span class="pillar-icon" aria-hidden="true">⚡</span>
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
           <span class="pillar-number" aria-hidden="true">01</span>
         </div>
         <h3>Torneos mensuales por especialidad</h3>
@@ -219,7 +263,7 @@
 
       <article class="pillar reveal">
         <div class="pillar__top">
-          <span class="pillar-icon" aria-hidden="true">◈</span>
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#icon-briefcase"></use></svg></span>
           <span class="pillar-number" aria-hidden="true">02</span>
         </div>
         <h3>Empresas publicando ofertas dentro de la comunidad</h3>
@@ -228,7 +272,7 @@
 
       <article class="pillar reveal">
         <div class="pillar__top">
-          <span class="pillar-icon" aria-hidden="true">✦</span>
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#icon-user"></use></svg></span>
           <span class="pillar-number" aria-hidden="true">03</span>
         </div>
         <h3>Publícate tú mismo</h3>
@@ -237,13 +281,68 @@
 
       <article class="pillar reveal">
         <div class="pillar__top">
-          <span class="pillar-icon" aria-hidden="true">◎</span>
+          <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#icon-network"></use></svg></span>
           <span class="pillar-number" aria-hidden="true">04</span>
         </div>
         <h3>Networking con gente del sector</h3>
         <p>Conecta con gente del sector, comparte conocimiento y abre puertas sin hacer ruido.</p>
       </article>
 
+    </div>
+  </section>
+
+
+  <!-- ============================= PRÓXIMO TORNEO ============================= -->
+  <section class="next-tournament reveal" id="proximo-torneo">
+    <div class="next-tournament__glow" aria-hidden="true"></div>
+
+    <div class="container next-tournament__inner">
+      <div class="next-tournament__copy">
+        <div class="section-kicker next-tournament__kicker">01 / RETO MENSUAL</div>
+        <h2>
+          El próximo torneo
+          <br>
+          <span>empieza en:</span>
+        </h2>
+        <p>
+          Un reto nuevo por especialidad cada mes. Preséntate, la
+          comunidad ve tu solución y te llevas una insignia verificada
+          para tu perfil.
+        </p>
+
+        <a
+          class="button button-primary"
+          href="https://discord.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Apuntarme en Discord <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="countdown" id="countdown" aria-hidden="true">
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-days">00</span>
+          <span class="countdown__label">días</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-hours">00</span>
+          <span class="countdown__label">horas</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-minutes">00</span>
+          <span class="countdown__label">min</span>
+        </div>
+        <div class="countdown__unit">
+          <span class="countdown__value" id="cd-seconds">00</span>
+          <span class="countdown__label">seg</span>
+        </div>
+      </div>
+
+      <!-- El contador es decorativo (aria-hidden); esta frase da la
+           misma información de forma legible para lectores de pantalla,
+           sin obligarles a escuchar un número que cambia cada segundo. -->
+      <p class="visually-hidden">Los torneos empiezan el día 1 de cada mes.</p>
     </div>
   </section>
 
@@ -271,6 +370,72 @@
   </section>
 
 
+
+  <!-- ============================= CÓMO FUNCIONA ============================= -->
+  <section class="how-it-works container reveal" id="como-funciona" aria-labelledby="how-title">
+    <div class="how-head">
+      <div>
+        <div class="section-kicker">De cero a oportunidad</div>
+        <h2 id="how-title">
+          Entra.
+          <br>
+          <span>Haz que te vean.</span>
+        </h2>
+      </div>
+      <p>
+        No necesitas esperar a que aparezca una oferta perfecta.
+        Construye algo, compártelo y deja que la comunidad amplifique lo que sabes hacer.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card step-card-featured reveal">
+        <span class="step-index">01</span>
+        <div class="step-icon" aria-hidden="true">↗</div>
+        <div>
+          <h3>Participa en un torneo</h3>
+          <p>Un reto real, una especialidad y una oportunidad de demostrar cómo piensas y cómo construyes.</p>
+        </div>
+        <div class="step-code" aria-hidden="true">
+          <span>challenge</span>
+          <strong>→ shipped</strong>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-index">02</span>
+        <div class="step-icon" aria-hidden="true">◎</div>
+        <h3>Publica tu perfil</h3>
+        <p>Tu trabajo ocupa el centro. Haz visible tu stack, tus proyectos y lo que estás buscando.</p>
+        <div class="step-tags" aria-hidden="true">
+          <span>Frontend</span><span>React</span><span>UI</span>
+        </div>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-index">03</span>
+        <div class="step-icon" aria-hidden="true">⌁</div>
+        <h3>Conecta con empresas</h3>
+        <p>Las oportunidades aparecen dentro de la comunidad, donde ya están las personas que construyen.</p>
+        <div class="step-status" aria-hidden="true"><i></i> Open to work</div>
+      </article>
+
+      <article class="step-card step-card-wide reveal">
+        <div class="wide-copy">
+          <span class="step-index">04</span>
+          <h3>Quédate por la gente.</h3>
+          <p>Feedback, networking, compañeros de batalla y conversaciones que pueden convertirse en proyectos.</p>
+        </div>
+        <div class="network-orbit" aria-hidden="true">
+          <span class="orbit-node node-a">J</span>
+          <span class="orbit-node node-b">M</span>
+          <span class="orbit-node node-c">A</span>
+          <span class="orbit-core">TTJ</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- ============================= CTA DISCORD ============================= -->
   <section class="discord-cta container reveal" id="discord">
     <div class="discord-cta-inner">
@@ -297,6 +462,14 @@
           >
             Unirme al Discord <span aria-hidden="true">↗</span>
           </a>
+
+          <div class="invite-copy">
+            <code id="invite-link">discord.gg/techtojob</code>
+            <button type="button" class="invite-copy__btn" id="copy-invite-btn" data-label-default="Copiar enlace" data-label-done="¡Copiado!">
+              <svg class="icon" aria-hidden="true"><use href="#icon-copy"></use></svg>
+              <span>Copiar enlace</span>
+            </button>
+          </div>
         </div>
 
         <div class="discord-widget" aria-hidden="true">
@@ -328,12 +501,62 @@
   </section>
 
 
+  <!-- ============================= FAQ ============================= -->
+  <section class="faq container reveal" id="faq">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker">Antes de entrar</div>
+        <h2>
+          Preguntas
+          <br>
+          <span>frecuentes.</span>
+        </h2>
+      </div>
+      <p>Si algo no queda claro aquí, pregúntalo directamente en el Discord.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Cuesta algo unirme?
+          <svg class="icon faq-item__chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <p>No. TechToJob es 100% gratis para quien busca trabajo, sin letra pequeña ni plan de pago oculto.</p>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Necesito experiencia previa?
+          <svg class="icon faq-item__chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <p>No. Hay torneos y contenido para todos los niveles, desde quien está aprendiendo hasta quien ya trabaja en el sector.</p>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          ¿Cómo funcionan los torneos?
+          <svg class="icon faq-item__chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <p>Retos mensuales por especialidad (frontend, backend, datos...). Presentas tu solución, la comunidad la ve y te llevas una insignia para tu perfil.</p>
+      </details>
+
+      <details class="faq-item" name="faq">
+        <summary>
+          Tengo una empresa, ¿puedo publicar ofertas?
+          <svg class="icon faq-item__chevron" aria-hidden="true"><use href="#icon-chevron"></use></svg>
+        </summary>
+        <p>Sí. Dentro del Discord hay un canal dedicado para que las empresas publiquen vacantes directamente a la comunidad.</p>
+      </details>
+    </div>
+  </section>
+
+
   <!-- ============================= NEWSLETTER ============================= -->
   <section class="newsletter container reveal" id="newsletter">
     <div class="newsletter-inner">
 
       <div class="newsletter-copy">
-        <span class="newsletter-icon" aria-hidden="true">✉</span>
+        <span class="newsletter-icon" aria-hidden="true"><svg class="icon"><use href="#icon-mail"></use></svg></span>
         <div class="section-kicker">Mantente cerca</div>
         <h2>
           Las oportunidades

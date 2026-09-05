@@ -3,6 +3,7 @@
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 
   /* ===================================================================
@@ -50,6 +51,101 @@
 
 
   /* ===================================================================
+     CONTADOR HASTA EL PRÓXIMO TORNEO (día 1 del mes siguiente)
+     =================================================================== */
+
+  const countdownEl = $("#countdown");
+
+  if (countdownEl) {
+    const daysEl = $("#cd-days");
+    const hoursEl = $("#cd-hours");
+    const minutesEl = $("#cd-minutes");
+    const secondsEl = $("#cd-seconds");
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function getNextTournamentDate() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0);
+    }
+
+    function setValue(el, value) {
+      const formatted = pad(value);
+      if (el.textContent === formatted) return;
+
+      el.textContent = formatted;
+
+      if (!prefersReducedMotion) {
+        el.classList.add("is-tick");
+        el.addEventListener("transitionend", () => el.classList.remove("is-tick"), { once: true });
+      }
+    }
+
+    function updateCountdown() {
+      const diff = getNextTournamentDate() - new Date();
+
+      if (diff <= 0) {
+        [daysEl, hoursEl, minutesEl, secondsEl].forEach((el) => setValue(el, 0));
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      setValue(daysEl, days);
+      setValue(hoursEl, hours);
+      setValue(minutesEl, minutes);
+      setValue(secondsEl, seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+
+  /* ===================================================================
+     COPIAR ENLACE DE INVITACIÓN
+     =================================================================== */
+
+  const copyBtn = $("#copy-invite-btn");
+  const inviteLink = $("#invite-link");
+
+  copyBtn?.addEventListener("click", async () => {
+    const text = inviteLink?.textContent.trim() || "";
+    const doneLabel = copyBtn.dataset.labelDone;
+    const defaultLabel = copyBtn.dataset.labelDefault;
+    const label = $("span", copyBtn);
+
+    try {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback para navegadores sin Clipboard API
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        document.body.removeChild(helper);
+      }
+
+      copyBtn.classList.add("is-done");
+      if (label) label.textContent = doneLabel;
+
+      setTimeout(() => {
+        copyBtn.classList.remove("is-done");
+        if (label) label.textContent = defaultLabel;
+      }, 2000);
+    } catch {
+      // Si falla la copia, no rompemos nada: el enlace ya está visible en texto.
+    }
+  });
+
+
+  /* ===================================================================
      NEWSLETTER (validación visual — el reto no exige backend)
      =================================================================== */
 
@@ -89,7 +185,6 @@
      =================================================================== */
 
   const countElements = $$("[data-count-to]");
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function animateCount(element) {
     const target = Number(element.dataset.countTo);
