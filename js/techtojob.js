@@ -105,6 +105,48 @@
 
 
   /* ===================================================================
+     CONTADOR ANIMADO EN LAS STATS
+     =================================================================== */
+
+  const countElements = $$("[data-count-to]");
+
+  function animateCount(element) {
+    const target = Number(element.dataset.countTo);
+    const suffix = element.dataset.suffix || "";
+
+    if (prefersReducedMotion || Number.isNaN(target)) {
+      element.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1200;
+    const start = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const countObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.6 }
+  );
+
+  countElements.forEach((element) => countObserver.observe(element));
+
+
+  /* ===================================================================
      COPIAR ENLACE DE INVITACIÓN
      =================================================================== */
 
@@ -121,7 +163,6 @@
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
       } else {
-        // Fallback para navegadores sin Clipboard API
         const helper = document.createElement("textarea");
         helper.value = text;
         helper.style.position = "fixed";
@@ -181,56 +222,22 @@
 
 
   /* ===================================================================
-     CONTADOR ANIMADO EN LAS STATS
-     =================================================================== */
-
-  const countElements = $$("[data-count-to]");
-
-  function animateCount(element) {
-    const target = Number(element.dataset.countTo);
-    const suffix = element.dataset.suffix || "";
-
-    if (prefersReducedMotion || Number.isNaN(target)) {
-      element.textContent = `${target}${suffix}`;
-      return;
-    }
-
-    const duration = 1200;
-    const start = performance.now();
-
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  }
-
-  const countObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animateCount(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.6 }
-  );
-
-  countElements.forEach((element) => countObserver.observe(element));
-
-
-  /* ===================================================================
-     NAVBAR: ESTADO AL HACER SCROLL
+     NAVBAR + BARRA DE PROGRESO
      =================================================================== */
 
   const header = $("#site-header");
+  const progressBar = $("#scroll-progress");
   let ticking = false;
 
-  const updateHeader = () => {
+  const updateOnScroll = () => {
     header?.classList.toggle("is-scrolled", window.scrollY > 20);
+
+    if (progressBar) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+      progressBar.style.transform = `scaleX(${Math.min(progress, 1)})`;
+    }
+
     ticking = false;
   };
 
@@ -238,19 +245,18 @@
     "scroll",
     () => {
       if (!ticking) {
-        window.requestAnimationFrame(updateHeader);
+        window.requestAnimationFrame(updateOnScroll);
         ticking = true;
       }
     },
     { passive: true }
   );
 
-  updateHeader();
+  updateOnScroll();
 
 
   /* ===================================================================
      INTERACCIONES SOLO PARA DISPOSITIVOS CON HOVER REAL
-     (tilt del code-card + parallax sutil del glow del hero)
      =================================================================== */
 
   const canHover = window.matchMedia("(hover: hover)").matches;
@@ -272,7 +278,7 @@
     });
 
     codeCard.addEventListener("mouseleave", () => {
-      codeCard.style.transform = "perspective(1000px) rotateY(-8deg) rotateX(3deg)";
+      codeCard.style.transform = "perspective(1000px) rotateY(-6deg) rotateX(2deg)";
     });
   }
 
