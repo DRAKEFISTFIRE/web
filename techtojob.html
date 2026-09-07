@@ -64,6 +64,10 @@
     <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
       <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="icon-badge" viewBox="0 0 24 24">
+      <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -280,45 +284,28 @@
     </div>
 
     <div class="pillars-layout">
-      <div class="pillars-illustration" aria-hidden="true">
-        <svg viewBox="0 0 320 320" class="pillars-diagram">
-          <circle cx="160" cy="160" r="54" class="pillars-diagram__hub"/>
-          <text x="160" y="165" text-anchor="middle" class="pillars-diagram__label">TechToJob</text>
-
-          <line x1="160" y1="106" x2="160" y2="46" class="pillars-diagram__line"/>
-          <line x1="214" y1="160" x2="274" y2="160" class="pillars-diagram__line"/>
-          <line x1="160" y1="214" x2="160" y2="274" class="pillars-diagram__line"/>
-          <line x1="106" y1="160" x2="46" y2="160" class="pillars-diagram__line"/>
-
-          <g class="pillars-diagram__node" transform="translate(160,46)">
-            <circle r="26"/>
-            <use href="#icon-bolt" width="24" height="24" x="-12" y="-12"/>
-          </g>
-          <g class="pillars-diagram__node" transform="translate(274,160)">
-            <circle r="26"/>
-            <use href="#icon-briefcase" width="24" height="24" x="-12" y="-12"/>
-          </g>
-          <g class="pillars-diagram__node" transform="translate(160,274)">
-            <circle r="26"/>
-            <use href="#icon-user" width="24" height="24" x="-12" y="-12"/>
-          </g>
-          <g class="pillars-diagram__node" transform="translate(46,160)">
-            <circle r="26"/>
-            <use href="#icon-network" width="24" height="24" x="-12" y="-12"/>
-          </g>
-        </svg>
-      </div>
+      <img
+        src="images/maptechtojob.png"
+        alt=""
+        aria-hidden="true"
+        class="pillars-illustration"
+        width="360"
+        height="360"
+        loading="lazy"
+      >
 
       <div class="pillar-grid">
 
-        <article class="pillar reveal">
+        <article class="pillar pillar--featured reveal">
           <div class="pillar__top">
             <span class="pillar-icon" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"></use></svg></span>
             <span class="pillar-number" aria-hidden="true">01</span>
           </div>
-          <h3>Torneos mensuales por especialidad</h3>
-          <p>Demuestra lo que sabes haciendo. Retos por especialidad para construir portfolio y ganar visibilidad.</p>
-          <span class="pillar-tag">Nuevo reto cada mes</span>
+          <div class="pillar__body">
+            <h3>Torneos mensuales por especialidad</h3>
+            <p>Demuestra lo que sabes haciendo. Retos por especialidad para construir portfolio y ganar visibilidad.</p>
+            <span class="pillar-tag">Nuevo reto cada mes</span>
+          </div>
         </article>
 
         <article class="pillar reveal">
@@ -404,6 +391,56 @@
       </div>
 
       <p class="visually-hidden">Los torneos empiezan el día 1 de cada mes.</p>
+    </div>
+  </section>
+
+
+  <!-- ============================= INSIGNIAS ============================= -->
+  <section class="badges container reveal" id="insignias">
+    <div class="section-heading">
+      <div>
+        <div class="section-kicker badges__kicker">Lo que te llevas</div>
+        <h2>
+          Insignias
+          <br>
+          <span>que hablan por ti.</span>
+        </h2>
+      </div>
+      <p>Cada torneo superado se convierte en una insignia verificada en tu perfil. Las empresas las ven antes que tu CV.</p>
+    </div>
+
+    <div class="badges-grid">
+      <article class="badge-card badge-card--featured reveal">
+        <span class="badge-emblem" aria-hidden="true">
+          <svg class="icon"><use href="#icon-badge"></use></svg>
+        </span>
+        <h3>Frontend Sólido</h3>
+        <p>Insignia del torneo mensual de frontend: maquetación, interacción y accesibilidad evaluadas por la comunidad.</p>
+      </article>
+
+      <article class="badge-card reveal">
+        <span class="badge-emblem" aria-hidden="true">
+          <svg class="icon"><use href="#icon-badge"></use></svg>
+        </span>
+        <h3>Backend Sólido</h3>
+        <p>Arquitectura de APIs y buenas prácticas de servidor, puestas a prueba en un reto real.</p>
+      </article>
+
+      <article class="badge-card reveal">
+        <span class="badge-emblem" aria-hidden="true">
+          <svg class="icon"><use href="#icon-badge"></use></svg>
+        </span>
+        <h3>Blue Team</h3>
+        <p>Respuesta a incidentes de ciberseguridad, resuelta bajo el formato del torneo mensual.</p>
+      </article>
+
+      <article class="badge-card reveal">
+        <span class="badge-emblem" aria-hidden="true">
+          <svg class="icon"><use href="#icon-badge"></use></svg>
+        </span>
+        <h3>Problem Solver</h3>
+        <p>Algoritmos y estructuras de datos, para cualquier nivel que quiera ponerse a prueba.</p>
+      </article>
     </div>
   </section>
 
@@ -621,11 +658,10 @@
 
 
   <!-- ============================= NEWSLETTER ============================= -->
-  <section class="newsletter container reveal" id="newsletter">
-    <div class="newsletter-inner">
+  <section class="newsletter reveal" id="newsletter">
+    <div class="container newsletter-inner">
 
       <div class="newsletter-copy">
-        <span class="newsletter-icon" aria-hidden="true"><svg class="icon"><use href="#icon-mail"></use></svg></span>
         <div class="section-kicker">Mantente cerca</div>
         <h2>
           Las oportunidades
@@ -633,6 +669,16 @@
           <span>no avisan dos veces.</span>
         </h2>
         <p>Noticias de la comunidad, nuevos torneos y oportunidades seleccionadas. Sin spam. Solo lo que importa.</p>
+
+        <img
+          src="images/newsletter.png"
+          alt=""
+          aria-hidden="true"
+          class="newsletter-illustration"
+          width="480"
+          height="320"
+          loading="lazy"
+        >
       </div>
 
       <form class="newsletter-form" id="newsletter-form" novalidate>
