@@ -25,21 +25,580 @@ body{
   cursor:none;
 }
 
-/* ── CURSOR ── */
-#cursor{
-  position:fixed;width:12px;height:12px;
-  background:var(--red);border-radius:50%;
-  pointer-events:none;z-index:9999;
-  transition:transform .15s ease;
-  mix-blend-mode:difference;
+/* =========================================================
+   RED STAR CURSOR — 8 POINT ENERGY STAR
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+  html,
+  html * {
+    cursor: none !important;
+  }
+
+  #cursor {
+    display: none !important;
+  }
+
+
+  /* =======================================================
+     CONTENEDOR ÚNICO
+     ======================================================= */
+
+  #cursor-ring {
+    position: fixed !important;
+
+    left: 0 !important;
+    top: 0 !important;
+
+    width: 84px !important;
+    height: 84px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    z-index: 2147483647 !important;
+
+    pointer-events: none !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+
+    opacity: 0 !important;
+
+    transform:
+      translate3d(var(--ring-x), var(--ring-y), 0)
+      translate(-50%, -50%)
+      scale(.48) !important;
+
+    transform-origin: center;
+
+    transition:
+      opacity .15s ease,
+      transform .32s cubic-bezier(.16, 1, .3, 1);
+
+    will-change: transform;
+  }
+
+
+  #cursor-ring.is-visible {
+    opacity: 1 !important;
+  }
+
+  #cursor-ring.is-idle {
+    opacity: 0 !important;
+  }
+
+
+  /* =======================================================
+     NÚCLEO
+     ======================================================= */
+
+  #cursor-ring::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    transform:
+      translate(-50%, -50%);
+
+    background: #ff1717;
+
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 2px #fff,
+      0 0 6px #ff2424,
+      0 0 13px #ff0808,
+      0 0 25px rgba(255, 0, 0, .95),
+      0 0 45px rgba(255, 0, 0, .45);
+
+    animation:
+      corePulse 1.3s ease-in-out infinite;
+  }
+
+
+  /* =======================================================
+     ESTRELLA DE 8 PUNTAS
+     ======================================================= */
+
+  #cursor-ring::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 72px;
+    height: 72px;
+
+    transform:
+      translate(-50%, -50%);
+
+    background:
+
+      /* =================================================
+         PUNTA ARRIBA
+         ================================================= */
+
+      linear-gradient(
+        to bottom,
+        rgba(255, 35, 35, 0) 0%,
+        rgba(255, 35, 35, .95) 30%,
+        rgba(255, 35, 35, .25) 48%,
+        transparent 52%
+      )
+      50% 0 / 3px 34px no-repeat,
+
+
+      /* PUNTA ABAJO */
+
+      linear-gradient(
+        to top,
+        rgba(255, 35, 35, 0) 0%,
+        rgba(255, 35, 35, .95) 30%,
+        rgba(255, 35, 35, .25) 48%,
+        transparent 52%
+      )
+      50% 100% / 3px 34px no-repeat,
+
+
+      /* PUNTA DERECHA */
+
+      linear-gradient(
+        to left,
+        rgba(255, 35, 35, 0) 0%,
+        rgba(255, 35, 35, .95) 30%,
+        rgba(255, 35, 35, .25) 48%,
+        transparent 52%
+      )
+      100% 50% / 34px 3px no-repeat,
+
+
+      /* PUNTA IZQUIERDA */
+
+      linear-gradient(
+        to right,
+        rgba(255, 35, 35, 0) 0%,
+        rgba(255, 35, 35, .95) 30%,
+        rgba(255, 35, 35, .25) 48%,
+        transparent 52%
+      )
+      0 50% / 34px 3px no-repeat,
+
+
+      /* =================================================
+         DIAGONAL SUPERIOR DERECHA
+         ================================================= */
+
+      linear-gradient(
+        135deg,
+        transparent 42%,
+        rgba(255, 35, 35, .9) 47%,
+        rgba(255, 35, 35, .2) 51%,
+        transparent 56%
+      )
+      100% 0 / 31px 31px no-repeat,
+
+
+      /* DIAGONAL SUPERIOR IZQUIERDA */
+
+      linear-gradient(
+        45deg,
+        transparent 42%,
+        rgba(255, 35, 35, .9) 47%,
+        rgba(255, 35, 35, .2) 51%,
+        transparent 56%
+      )
+      0 0 / 31px 31px no-repeat,
+
+
+      /* DIAGONAL INFERIOR DERECHA */
+
+      linear-gradient(
+        45deg,
+        transparent 42%,
+        rgba(255, 35, 35, .9) 47%,
+        rgba(255, 35, 35, .2) 51%,
+        transparent 56%
+      )
+      100% 100% / 31px 31px no-repeat,
+
+
+      /* DIAGONAL INFERIOR IZQUIERDA */
+
+      linear-gradient(
+        135deg,
+        transparent 42%,
+        rgba(255, 35, 35, .9) 47%,
+        rgba(255, 35, 35, .2) 51%,
+        transparent 56%
+      )
+      0 100% / 31px 31px no-repeat,
+
+
+      /* =================================================
+         MINI PARTÍCULAS
+         ================================================= */
+
+      radial-gradient(
+        circle at 22% 22%,
+        #ff6262 0 1.5px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 78% 22%,
+        #ff6262 0 1.5px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 78% 78%,
+        #ff6262 0 1.5px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 22% 78%,
+        #ff6262 0 1.5px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 50% 10%,
+        #ff3030 0 1px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 90% 50%,
+        #ff3030 0 1px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 50% 90%,
+        #ff3030 0 1px,
+        transparent 3px
+      ),
+
+      radial-gradient(
+        circle at 10% 50%,
+        #ff3030 0 1px,
+        transparent 3px
+      );
+
+    filter:
+      drop-shadow(0 0 3px #ff1010)
+      drop-shadow(0 0 8px rgba(255, 0, 0, .8));
+
+    animation:
+      starFloat 2.2s ease-in-out infinite;
+  }
+
+
+  /* =======================================================
+     HOVER — ESTRELLA SE ABRE
+     ======================================================= */
+
+  #cursor-ring.is-hovering {
+
+    opacity: 1 !important;
+
+    transform:
+      translate3d(var(--ring-x), var(--ring-y), 0)
+      translate(-50%, -50%)
+      scale(1.05) !important;
+
+    filter:
+      drop-shadow(0 0 5px #ff0000)
+      drop-shadow(0 0 15px rgba(255, 0, 0, .85))
+      drop-shadow(0 0 30px rgba(255, 0, 0, .4));
+  }
+
+
+  #cursor-ring.is-hovering::after {
+
+    animation:
+      starHover 1.6s cubic-bezier(.16, 1, .3, 1) infinite;
+
+    filter:
+      drop-shadow(0 0 4px #ff1111)
+      drop-shadow(0 0 12px #ff0000)
+      drop-shadow(0 0 24px rgba(255, 0, 0, .5));
+  }
+
+
+  #cursor-ring.is-hovering::before {
+
+    width: 10px;
+    height: 10px;
+
+    box-shadow:
+      0 0 3px #fff,
+      0 0 8px #ff3030,
+      0 0 17px #ff0808,
+      0 0 32px #ff0000,
+      0 0 55px rgba(255, 0, 0, .75);
+
+    animation:
+      hoverCore .9s ease-in-out infinite;
+  }
+
+
+  /* =======================================================
+     CLICK
+     ======================================================= */
+
+  #cursor-ring.is-clicking {
+
+    transform:
+      translate3d(var(--ring-x), var(--ring-y), 0)
+      translate(-50%, -50%)
+      scale(.78) !important;
+  }
+
+
+  #cursor-ring.is-clicking::after {
+
+    animation:
+      clickStar .32s ease-out;
+  }
+
+
+  #cursor-ring.is-clicking::before {
+
+    animation:
+      clickCore .32s ease-out;
+  }
+
+
+  /* =======================================================
+     LABEL
+     ======================================================= */
+
+  #cursor-ring span {
+
+    position: absolute;
+
+    left: 50%;
+    top: calc(100% + 10px);
+
+    transform:
+      translate(-50%, 4px);
+
+    color: #ff2929;
+
+    font-family:
+      Arial,
+      Helvetica,
+      sans-serif;
+
+    font-size: 8px;
+
+    font-weight: 700;
+
+    letter-spacing: .18em;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    text-shadow:
+      0 0 5px #ff0000,
+      0 0 12px rgba(255, 0, 0, .7);
+
+    opacity: 0;
+
+    transition:
+      opacity .16s ease,
+      transform .2s ease;
+  }
+
+
+  #cursor-ring.is-hovering span {
+
+    opacity: 1;
+
+    transform:
+      translate(-50%, 0);
+  }
+
+
+  /* =======================================================
+     ANIMACIONES
+     ======================================================= */
+
+  @keyframes corePulse {
+
+    0%,
+    100% {
+      transform:
+        translate(-50%, -50%)
+        scale(.82);
+    }
+
+    50% {
+      transform:
+        translate(-50%, -50%)
+        scale(1.12);
+    }
+  }
+
+
+  @keyframes starFloat {
+
+    0%,
+    100% {
+      transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(.94);
+
+      opacity: .72;
+    }
+
+    50% {
+      transform:
+        translate(-50%, -50%)
+        rotate(5deg)
+        scale(1);
+
+      opacity: 1;
+    }
+  }
+
+
+  @keyframes starHover {
+
+    0% {
+      transform:
+        translate(-50%, -50%)
+        rotate(0deg)
+        scale(.92);
+
+      opacity: .7;
+    }
+
+    50% {
+      transform:
+        translate(-50%, -50%)
+        rotate(22deg)
+        scale(1.12);
+
+      opacity: 1;
+    }
+
+    100% {
+      transform:
+        translate(-50%, -50%)
+        rotate(45deg)
+        scale(.92);
+
+      opacity: .7;
+    }
+  }
+
+
+  @keyframes hoverCore {
+
+    0%,
+    100% {
+      transform:
+        translate(-50%, -50%)
+        scale(.85);
+    }
+
+    50% {
+      transform:
+        translate(-50%, -50%)
+        scale(1.2);
+    }
+  }
+
+
+  @keyframes clickStar {
+
+    0% {
+      transform:
+        translate(-50%, -50%)
+        scale(1)
+        rotate(0deg);
+
+      opacity: 1;
+    }
+
+    45% {
+      transform:
+        translate(-50%, -50%)
+        scale(1.5)
+        rotate(20deg);
+
+      opacity: 1;
+    }
+
+    100% {
+      transform:
+        translate(-50%, -50%)
+        scale(.8)
+        rotate(45deg);
+
+      opacity: 0;
+    }
+  }
+
+
+  @keyframes clickCore {
+
+    0% {
+      transform:
+        translate(-50%, -50%)
+        scale(1);
+    }
+
+    50% {
+      transform:
+        translate(-50%, -50%)
+        scale(1.7);
+    }
+
+    100% {
+      transform:
+        translate(-50%, -50%)
+        scale(.8);
+    }
+  }
+
+
+  /* =======================================================
+     REDUCED MOTION
+     ======================================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #cursor-ring,
+    #cursor-ring::before,
+    #cursor-ring::after {
+
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 }
-#cursor-ring{
-  position:fixed;width:36px;height:36px;
-  border:1px solid var(--red);border-radius:50%;
-  pointer-events:none;z-index:9998;
-  transition:transform .35s cubic-bezier(.23,1,.32,1), width .25s, height .25s;
-  mix-blend-mode:difference;
-}
+
 body:has(a:hover) #cursor-ring,
 body:has(button:hover) #cursor-ring{
   width:60px;height:60px;
