@@ -443,10 +443,7 @@ const PROJECTS_I18N = {
       { label: 'Live Site', url: '', icon: 'globe' }
     ],
     gallery: [
-      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/santes-tiles.png', captionKey: 'g1' },
-      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-runner.png', captionKey: 'g2' },
-      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-bros.png', captionKey: 'g3' },
-      { url: 'https://nexoraplatform-alpha.vercel.app/games/image-songs/bequetero.webp', captionKey: 'g4' }
+
     ],
     tech: {
       frontend: ['Ura', 'Atlas'],
