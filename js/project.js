@@ -438,7 +438,7 @@ const PROJECTS_I18N = {
     year: '2026',
     status: 'in-development',
     tags: ['Atlas', 'Hybrid', 'Programming Language', 'Web', 'Apps', 'Games'],
-    hero: 'images/projects/hero-atlas.png',
+    hero: 'images/projectes/hero-atlas.png',
     links: [
       { label: 'Live Site', url: '', icon: 'globe' }
     ],
