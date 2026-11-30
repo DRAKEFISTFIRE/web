@@ -12,7 +12,7 @@ const PROJECTS_I18N = {
   sushikick: {
     id: 'sushikick',
     year: '2025–2026',
-    status: 'Finished',
+    status: 'completed',
     tags: ['Vue.js', 'Laravel', 'Leaflet', 'Sanctum', 'MySQL'],
     hero: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=1600&q=85',
     links: [
@@ -20,7 +20,7 @@ const PROJECTS_I18N = {
     ],
     gallery: [
       { url: 'https://drakefistfire.github.io/web/images/projectes/menu.png',  captionKey: 'g1' },
-      { url: 'https://drakefistfire.github.io/web/images/projectes/pedido.png',                                                           captionKey: 'g2' },
+      { url: 'https://drakefistfire.github.io/web/images/projectes/pedido.png', captionKey: 'g2' },
       { url: 'https://drakefistfire.github.io/web/images/projectes/mapa-pedido.png',  captionKey: 'g3' },
       { url: 'https://drakefistfire.github.io/web/images/projectes/perfil-sushi.png',     captionKey: 'g4' }
     ],
@@ -135,14 +135,14 @@ const PROJECTS_I18N = {
         challenge:    `The main challenge was designing a dual-role permission system that felt intuitive for both user types while maintaining strict data isolation. Using JWT-based authentication with role claims allowed the same API to serve radically different UI experiences from a single codebase.\n\nBuilding the gamification layer — XP points, rank progression, badges, and leaderboards — required careful database design in MongoDB to avoid N+1 query problems when aggregating user stats across large datasets.`,
         architecture: `The backend follows an MVC-inspired pattern with Express.js. Routes are versioned under <code>/api/v1/</code>, with middleware layers for authentication, role validation, and request logging. MongoDB Atlas handles persistence, with Mongoose schemas enforcing data integrity.\n\nThe React frontend uses Context API for global auth state and per-feature contexts for module-level state. Code splitting via React.lazy ensures fast initial load times despite the large feature set.`,
         highlights: [
-        { icon: '👮', title: 'Dual Role System', desc: 'Citizen and officer dashboards with separate permissions, views, and workflows from a single codebase.' },
-        { icon: '🎮', title: 'Gamification Engine', desc: 'XP points, rank progression system, achievement badges, and department leaderboards.' },
-        { icon: '📁', title: 'Case Management', desc: 'Full CRUD case management with status tracking, officer assignment, and evidence attachment.' },
-        { icon: '🗺️', title: 'Case Map Search (Leaflet)', desc: 'Interactive geospatial case search and visualization using Leaflet maps for real-time location-based filtering.' },
-        { icon: '📚', title: 'Learning Modules', desc: 'Interactive training modules for new officers with progress tracking and completion certificates.' },
-        { icon: '📊', title: 'Analytics Dashboard', desc: 'Department statistics, activity charts, and KPI monitoring for senior officers.' },
-        { icon: '🔔', title: 'Real-time Notifications', desc: 'Live status updates for case changes and assignment notifications.' }
-      ],
+          { icon: '👮', title: 'Dual Role System', desc: 'Citizen and officer dashboards with separate permissions, views, and workflows from a single codebase.' },
+          { icon: '🎮', title: 'Gamification Engine', desc: 'XP points, rank progression system, achievement badges, and department leaderboards.' },
+          { icon: '📁', title: 'Case Management', desc: 'Full CRUD case management with status tracking, officer assignment, and evidence attachment.' },
+          { icon: '🗺️', title: 'Case Map Search (Leaflet)', desc: 'Interactive geospatial case search and visualization using Leaflet maps for real-time location-based filtering.' },
+          { icon: '📚', title: 'Learning Modules', desc: 'Interactive training modules for new officers with progress tracking and completion certificates.' },
+          { icon: '📊', title: 'Analytics Dashboard', desc: 'Department statistics, activity charts, and KPI monitoring for senior officers.' },
+          { icon: '🔔', title: 'Real-time Notifications', desc: 'Live status updates for case changes and assignment notifications.' }
+        ],
         gallery_captions: { g1: 'Officer command dashboard overview', g2: 'Case management and evidence tracking', g3: 'Gamification rank and XP system', g4: 'Department analytics dashboard' }
       },
       es: {
@@ -154,13 +154,13 @@ const PROJECTS_I18N = {
         challenge:    `El principal desafío fue diseñar un sistema de permisos de doble rol que resultara intuitivo para ambos tipos de usuario manteniendo un aislamiento estricto de los datos. Usar autenticación basada en JWT con claims de rol permitió que la misma API sirviera experiencias de UI radicalmente diferentes desde una única base de código.\n\nConstruir la capa de gamificación — puntos XP, progresión de rango, insignias y clasificaciones — requirió un diseño cuidadoso de la base de datos en MongoDB para evitar problemas de consultas N+1 al agregar estadísticas de usuario en grandes conjuntos de datos.`,
         architecture: `El backend sigue un patrón inspirado en MVC con Express.js. Las rutas están versionadas bajo <code>/api/v1/</code>, con capas de middleware para autenticación, validación de rol y registro de peticiones. MongoDB Atlas gestiona la persistencia, con esquemas Mongoose que garantizan la integridad de los datos.\n\nEl frontend React usa Context API para el estado de autenticación global y contextos por funcionalidad para el estado a nivel de módulo. El code splitting mediante React.lazy garantiza tiempos de carga inicial rápidos a pesar del amplio conjunto de funcionalidades.`,
         highlights: [
-        { icon: '👮', title: 'Sistema de Doble Rol', desc: 'Paneles de ciudadano y agente con permisos, vistas y flujos de trabajo separados desde una única base de código.' },
-        { icon: '🎮', title: 'Motor de Gamificación', desc: 'Puntos XP, sistema de progresión de rangos, insignias de logros y clasificaciones departamentales.' },
-        { icon: '📁', title: 'Gestión de Casos', desc: 'Gestión CRUD completa de casos con seguimiento de estado, asignación de agentes y adjuntos de evidencias.' },
-        { icon: '🗺️', title: 'Búsqueda de Casos en Mapa (Leaflet)', desc: 'Visualización geográfica interactiva de casos mediante Leaflet con filtros en tiempo real.' },
-        { icon: '📚', title: 'Módulos de Aprendizaje', desc: 'Módulos de formación interactivos para nuevos agentes con seguimiento de progreso y certificados.' },
-        { icon: '📊', title: 'Panel de Analíticas', desc: 'Estadísticas departamentales, gráficos de actividad y monitorización de KPIs para agentes senior.' },
-        { icon: '🔔', title: 'Notificaciones en Tiempo Real', desc: 'Actualizaciones en vivo sobre cambios de casos y asignaciones.' }
+          { icon: '👮', title: 'Sistema de Doble Rol', desc: 'Paneles de ciudadano y agente con permisos, vistas y flujos de trabajo separados desde una única base de código.' },
+          { icon: '🎮', title: 'Motor de Gamificación', desc: 'Puntos XP, sistema de progresión de rangos, insignias de logros y clasificaciones departamentales.' },
+          { icon: '📁', title: 'Gestión de Casos', desc: 'Gestión CRUD completa de casos con seguimiento de estado, asignación de agentes y adjuntos de evidencias.' },
+          { icon: '🗺️', title: 'Búsqueda de Casos en Mapa (Leaflet)', desc: 'Visualización geográfica interactiva de casos mediante Leaflet con filtros en tiempo real.' },
+          { icon: '📚', title: 'Módulos de Aprendizaje', desc: 'Módulos de formación interactivos para nuevos agentes con seguimiento de progreso y certificados.' },
+          { icon: '📊', title: 'Panel de Analíticas', desc: 'Estadísticas departamentales, gráficos de actividad y monitorización de KPIs para agentes senior.' },
+          { icon: '🔔', title: 'Notificaciones en Tiempo Real', desc: 'Actualizaciones en vivo sobre cambios de casos y asignaciones.' }
         ],
         gallery_captions: { g1: 'Vista general del panel de mando del agente', g2: 'Gestión de casos y seguimiento de evidencias', g3: 'Sistema de gamificación con rangos y XP', g4: 'Panel de analíticas departamentales' }
       },
@@ -252,7 +252,7 @@ const PROJECTS_I18N = {
         role:         'Desenvolupador Mòbil',
         duration:     '3 mesos',
         overview:     `MontmeloInside és una aplicació mòbil de navegació dissenyada per ajudar els visitants a explorar el Circuit de Barcelona-Catalunya a Montmeló. L'app proporciona mapes interactius, guia d'ubicació en temps real, informació de sectors i detalls essencials sobre instal·lacions i serveis a tot el circuit.\n\nDesenvolupada com a projecte col·laboratiu a l'Escola Pía, l'app està dirigida a aficionats al motor que assisteixen a esdeveniments al circuit, proporcionant-los un company digital complet durant la seva visita — des de la guia d'aparcament fins a les ubicacions d'hospitalitat i informació de sectors de la pista.`,
-        challenge:    `El principal repte va ser gestionar el posicionament precís a nivell interior dins d'un gran recinte exterior. La precisió GPS estàndard es degrada en zones concorregudes, de manera que l'app usa una combinació de GPS, senyals de posicionament Wi-Fi i dades de waypoints curats manualment per millorar la precisió d'ubicació a les diferents zones del circuit.\n\nConstruir una experiència fluida d'interacció amb el mapa en mòbil va requerir un ajust acurat del rendiment — caché de tiles, agrupació de marcadors en zones denses i càrrega diferida de les dades de punts d'interès en desplaçar el mapa.`,
+        challenge:    `El principal repte va ser gestionar el posicionament precís a nivell interior dins d'un gran recinte exterior. La precisió GPS estàndard es degrada en zones concorregudes, de manera que l'app usa una combinació de GPS, senyals de posicionament Wi-Fi i dades de waypoints curats manualment per millorar la precisió d'ubicació a les diferents zones del circuit.\n\nConstruir una experiència fluida d'interacció amb el mapa en mòbil va requerir un ajust acurat del rendiment — memòria cau de tiles, agrupació de marcadors en zones denses i càrrega diferida de les dades de punts d'interès en desplaçar el mapa.`,
         architecture: `L'app està construïda amb Expo per a desplegament multiplataforma iOS/Android des d'una única base de codi. La navegació usa el patró de pila + pestanyes inferiors de React Navigation. El renderitzat del mapa és gestionat per <code>react-native-maps</code> amb capes de tiles personalitzades per a la cartografia específica del circuit.\n\nEl backend exposa una API REST lleugera per a dades de punts d'interès, horaris d'esdeveniments i registre de notificacions push. Tots els assets del mapa es cachegen localment en el primer llançament per a funcionalitat offline durant esdeveniments amb mala connectivitat.`,
         highlights: [
           { icon: '🗺️', title: 'Mapa Interactiu del Circuit',     desc: 'Mapa vectoritzat a escala completa del circuit amb sectors ampliables, tribunes i marcadors d\'instal·lacions.' },
@@ -272,9 +272,9 @@ const PROJECTS_I18N = {
   ───────────────────────────────────────── */
   tradicions: {
     id: 'tradicions',
-    year: '2023',
+    year: '2025–2026',
     status: 'live',
-    tags: ['PHP', 'MySQL', 'Wordpress', 'Html, css', 'JavaScript'],
+    tags: ['React', 'TypeScript', 'Node.js', 'Leaflet', 'Symfony'],
     hero: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&q=85',
     links: [
       { label: 'Live Site', url: 'https://tradicionsmataro.x10.mx/', icon: 'globe' }
@@ -286,67 +286,337 @@ const PROJECTS_I18N = {
       { url: 'https://images.unsplash.com/photo-1470549813517-2fa741d25c92?w=900&q=80', captionKey: 'g4' }
     ],
     tech: {
-      frontend: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Responsive Design'],
-      backend:  ['PHP 8', 'MySQL', 'Apache / .htaccess', 'Custom MVC pattern'],
-      tools:    ['Git', 'phpMyAdmin', 'VS Code', 'FileZilla']
+      frontend: ['React', 'TypeScript', 'Leaflet.js', 'Reusable components'],
+      backend:  ['Node.js', 'RESTful APIs', 'Symfony (alternative implementation)'],
+      tools:    ['Git / GitHub']
     },
     i18n: {
       en: {
         title:        'Tradicions Mataró',
-        subtitle:     'Local Culture Blog & Publishing Platform',
+        subtitle:     'Cultural Content & Publishing Platform',
         role:         'Full Stack Developer',
-        duration:     '2 months',
-        overview:     `Tradicions Mataró is a web publication platform dedicated to preserving and sharing the rich cultural traditions and festivals of Mataró, a coastal city in the Maresme region of Catalonia. The site serves as a digital archive and active blog for local historians, community contributors, and culture enthusiasts.\n\nBuilt with vanilla PHP and MySQL without any framework, this project was a foundational exercise in server-side rendering, custom CMS development, and dynamic content management — demonstrating core web development principles from scratch.`,
-        challenge:    `Building a full CMS from scratch without a framework meant architecting everything manually: routing, template inheritance, session management, and database abstraction. The biggest challenge was creating an intuitive editorial workflow that non-technical contributors could use comfortably.\n\nSEO was also a key concern for a local culture publication. Implementing clean URLs through <code>.htaccess</code> rewriting, structured metadata, and Open Graph tags helped the platform rank well for local searches.`,
-        architecture: `The platform uses a lightweight custom MVC pattern with a front controller (<code>index.php</code>) handling all routing via URL rewriting. Controllers load models for database operations and pass data to HTML templates via a simple view renderer.\n\nDatabase queries use PDO with prepared statements throughout. Images are processed server-side with GD library for automatic resizing and WebP conversion, keeping load times fast for media-heavy culture articles.`,
+        duration:     '1 year 1 month',
+        overview:     `Tradicions Mataró is a cultural content and publishing platform dedicated to preserving and sharing the traditions and festivals of Mataró, a coastal city in the Maresme region of Catalonia. It works as a digital archive and publication space for local culture.\n\nThe platform is built with React, TypeScript, Node.js and Leaflet. I worked on both sides of the application: the React frontend and the RESTful APIs and backend services behind it.`,
+        challenge:    `The main challenge was integrating frontend and backend around three different needs: managing content, publishing events and processing data. Keeping those flows consistent across the whole platform required clear API contracts and well-defined responsibilities for each module.\n\nI also developed an alternative implementation of the platform in Symfony, which meant keeping the same functionality and structure working on two different backend stacks.`,
+        architecture: `The frontend uses React with TypeScript and a modular architecture built from reusable components. Maps and location features rely on <code>Leaflet</code>.\n\nThe backend, written with Node.js, exposes RESTful APIs for content management, event publishing and data processing, and handles frontend-backend integration and database operations. The alternative Symfony implementation follows the same modular approach.`,
         highlights: [
-          { icon: '✍️', title: 'Custom CMS',            desc: 'Full content management system built from scratch — article creation, editing, media upload, and scheduling.' },
-          { icon: '🏷️', title: 'Category & Tag System', desc: 'Hierarchical content organisation with categories, tags, and related article suggestions.' },
-          { icon: '🔍', title: 'Full-Text Search',       desc: 'MySQL full-text search with highlighted results and filtering by category, date, and author.' },
-          { icon: '📸', title: 'Media Gallery',          desc: 'Image gallery management with lazy loading and lightbox viewer for cultural photography.' },
-          { icon: '👥', title: 'Multi-Author Support',   desc: 'Contributor accounts with moderation queue and editor approval workflow.' },
-          { icon: '📱', title: 'Responsive Design',      desc: 'Mobile-first layout with clean typography optimised for long-form reading.' }
+          { icon: '✍️', title: 'Content Management',     desc: 'RESTful APIs and backend services to create, edit and publish cultural content.' },
+          { icon: '📅', title: 'Event Publishing',       desc: 'Publication of festivals and traditional events through dedicated endpoints.' },
+          { icon: '🗺️', title: 'Leaflet Maps',           desc: 'Interactive maps to locate traditions, events and places in Mataró.' },
+          { icon: '🧩', title: 'Modular Architecture',   desc: 'Reusable React components and a modular structure that keeps the application maintainable.' },
+          { icon: '🔁', title: 'Symfony Implementation', desc: 'An alternative backend implementation of the same platform built with Symfony.' },
+          { icon: '🔷', title: 'TypeScript',             desc: 'Typed frontend code for safer refactors and clearer contracts with the API.' }
         ],
-        gallery_captions: { g1: 'Homepage with featured articles', g2: 'Article detail with media gallery', g3: 'Local festival photography archive', g4: 'Category and archive browsing' }
+        gallery_captions: { g1: 'Homepage with featured content', g2: 'Content detail page', g3: 'Event publishing', g4: 'Map and location browsing' }
       },
       es: {
         title:        'Tradicions Mataró',
-        subtitle:     'Blog de Cultura Local y Plataforma de Publicación',
+        subtitle:     'Plataforma de Contenido Cultural y Publicación',
         role:         'Desarrollador Full Stack',
-        duration:     '2 meses',
-        overview:     `Tradicions Mataró es una plataforma de publicación web dedicada a preservar y compartir las ricas tradiciones culturales y fiestas de Mataró, una ciudad costera de la región del Maresme en Cataluña. El sitio sirve como archivo digital y blog activo para historiadores locales, colaboradores de la comunidad y entusiastas de la cultura.\n\nConstruida con PHP nativo y MySQL sin ningún framework, este proyecto fue un ejercicio fundacional en renderizado del lado del servidor, desarrollo de CMS personalizado y gestión dinámica de contenido — demostrando los principios básicos del desarrollo web desde cero.`,
-        challenge:    `Construir un CMS completo desde cero sin framework significó arquitectar todo manualmente: enrutamiento, herencia de plantillas, gestión de sesiones y abstracción de base de datos. El mayor desafío fue crear un flujo editorial intuitivo que los colaboradores no técnicos pudieran usar cómodamente.\n\nEl SEO también fue una preocupación clave para una publicación de cultura local. Implementar URLs limpias mediante reescritura en <code>.htaccess</code>, metadatos estructurados y etiquetas Open Graph ayudó a que la plataforma posicionara bien en búsquedas locales.`,
-        architecture: `La plataforma usa un patrón MVC personalizado ligero con un controlador frontal (<code>index.php</code>) que gestiona todo el enrutamiento mediante reescritura de URLs. Los controladores cargan modelos para operaciones de base de datos y pasan datos a las plantillas HTML mediante un renderizador de vistas simple.\n\nLas consultas a la base de datos usan PDO con sentencias preparadas en todo momento. Las imágenes se procesan en el servidor con la librería GD para redimensionado automático y conversión a WebP, manteniendo los tiempos de carga rápidos para los artículos de cultura con muchos medios.`,
+        duration:     '1 año y 1 mes',
+        overview:     `Tradicions Mataró es una plataforma de contenido cultural y publicación dedicada a preservar y compartir las tradiciones y fiestas de Mataró, una ciudad costera de la región del Maresme en Cataluña. Funciona como archivo digital y espacio de publicación de la cultura local.\n\nLa plataforma está construida con React, TypeScript, Node.js y Leaflet. Trabajé en ambos lados de la aplicación: el frontend en React y las APIs RESTful y servicios backend que hay detrás.`,
+        challenge:    `El principal desafío fue integrar frontend y backend alrededor de tres necesidades distintas: gestionar contenido, publicar eventos y procesar datos. Mantener esos flujos coherentes en toda la plataforma exigió contratos de API claros y responsabilidades bien definidas para cada módulo.\n\nTambién desarrollé una implementación alternativa de la plataforma en Symfony, lo que supuso mantener la misma funcionalidad y estructura sobre dos stacks de backend diferentes.`,
+        architecture: `El frontend usa React con TypeScript y una arquitectura modular basada en componentes reutilizables. Los mapas y las funciones de ubicación se apoyan en <code>Leaflet</code>.\n\nEl backend, escrito con Node.js, expone APIs RESTful para gestión de contenido, publicación de eventos y procesamiento de datos, y se encarga de la integración frontend-backend y de las operaciones de base de datos. La implementación alternativa en Symfony sigue el mismo enfoque modular.`,
         highlights: [
-          { icon: '✍️', title: 'CMS Personalizado',         desc: 'Sistema de gestión de contenido completo construido desde cero — creación de artículos, edición, subida de medios y programación.' },
-          { icon: '🏷️', title: 'Sistema de Categorías y Tags', desc: 'Organización de contenido jerárquica con categorías, etiquetas y sugerencias de artículos relacionados.' },
-          { icon: '🔍', title: 'Búsqueda de Texto Completo', desc: 'Búsqueda full-text de MySQL con resultados destacados y filtrado por categoría, fecha y autor.' },
-          { icon: '📸', title: 'Galería de Medios',          desc: 'Gestión de galería de imágenes con carga diferida y visor lightbox para fotografía cultural.' },
-          { icon: '👥', title: 'Soporte Multi-Autor',        desc: 'Cuentas de colaboradores con cola de moderación y flujo de aprobación del editor.' },
-          { icon: '📱', title: 'Diseño Responsivo',          desc: 'Maquetación mobile-first con tipografía limpia optimizada para lectura de largo formato.' }
+          { icon: '✍️', title: 'Gestión de Contenido',      desc: 'APIs RESTful y servicios backend para crear, editar y publicar contenido cultural.' },
+          { icon: '📅', title: 'Publicación de Eventos',    desc: 'Publicación de fiestas y eventos tradicionales mediante endpoints dedicados.' },
+          { icon: '🗺️', title: 'Mapas con Leaflet',         desc: 'Mapas interactivos para localizar tradiciones, eventos y lugares de Mataró.' },
+          { icon: '🧩', title: 'Arquitectura Modular',      desc: 'Componentes React reutilizables y estructura modular que mantiene la aplicación mantenible.' },
+          { icon: '🔁', title: 'Implementación en Symfony', desc: 'Una implementación alternativa del backend de la misma plataforma construida con Symfony.' },
+          { icon: '🔷', title: 'TypeScript',                desc: 'Código frontend tipado para refactors más seguros y contratos más claros con la API.' }
         ],
-        gallery_captions: { g1: 'Página principal con artículos destacados', g2: 'Detalle de artículo con galería de medios', g3: 'Archivo de fotografía de fiestas locales', g4: 'Exploración de categorías y archivo' }
+        gallery_captions: { g1: 'Página principal con contenido destacado', g2: 'Detalle de contenido', g3: 'Publicación de eventos', g4: 'Mapa y exploración por ubicación' }
       },
       ca: {
         title:        'Tradicions Mataró',
-        subtitle:     'Blog de Cultura Local i Plataforma de Publicació',
+        subtitle:     'Plataforma de Contingut Cultural i Publicació',
         role:         'Desenvolupador Full Stack',
-        duration:     '2 mesos',
-        overview:     `Tradicions Mataró és una plataforma de publicació web dedicada a preservar i compartir les riques tradicions culturals i festes de Mataró, una ciutat costanera de la regió del Maresme a Catalunya. El lloc serveix com a arxiu digital i blog actiu per a historiadors locals, col·laboradors de la comunitat i entusiastes de la cultura.\n\nConstruïda amb PHP natiu i MySQL sense cap framework, aquest projecte va ser un exercici fonacional en renderitzat del costat del servidor, desenvolupament de CMS personalitzat i gestió dinàmica de contingut — demostrant els principis bàsics del desenvolupament web des de zero.`,
-        challenge:    `Construir un CMS complet des de zero sense framework va significar arquitectar-ho tot manualment: enrutament, herència de plantilles, gestió de sessions i abstracció de base de dades. El major repte va ser crear un flux editorial intuïtiu que els col·laboradors no tècnics poguessin usar còmodament.\n\nEl SEO també va ser una preocupació clau per a una publicació de cultura local. Implementar URLs netes mitjançant reescriptura en <code>.htaccess</code>, metadades estructurades i etiquetes Open Graph va ajudar a que la plataforma posicionés bé en cerques locals.`,
-        architecture: `La plataforma usa un patró MVC personalitzat lleuger amb un controlador frontal (<code>index.php</code>) que gestiona tot l'enrutament mitjançant reescriptura d'URLs. Els controladors carreguen models per a operacions de base de dades i passen dades a les plantilles HTML mitjançant un renderitzador de vistes simple.\n\nLes consultes a la base de dades usen PDO amb sentències preparades en tot moment. Les imatges es processen al servidor amb la llibreria GD per a redimensionament automàtic i conversió a WebP, mantenint els temps de càrrega ràpids per als articles de cultura amb molts medis.`,
+        duration:     '1 any i 1 mes',
+        overview:     `Tradicions Mataró és una plataforma de contingut cultural i publicació dedicada a preservar i compartir les tradicions i festes de Mataró, una ciutat costanera de la regió del Maresme a Catalunya. Funciona com a arxiu digital i espai de publicació de la cultura local.\n\nLa plataforma està construïda amb React, TypeScript, Node.js i Leaflet. Vaig treballar en tots dos costats de l'aplicació: el frontend en React i les APIs RESTful i serveis backend que hi ha al darrere.`,
+        challenge:    `El principal repte va ser integrar frontend i backend al voltant de tres necessitats diferents: gestionar contingut, publicar esdeveniments i processar dades. Mantenir aquests fluxos coherents a tota la plataforma va exigir contractes d'API clars i responsabilitats ben definides per a cada mòdul.\n\nTambé vaig desenvolupar una implementació alternativa de la plataforma en Symfony, cosa que va suposar mantenir la mateixa funcionalitat i estructura sobre dos stacks de backend diferents.`,
+        architecture: `El frontend usa React amb TypeScript i una arquitectura modular basada en components reutilitzables. Els mapes i les funcions d'ubicació es recolzen en <code>Leaflet</code>.\n\nEl backend, escrit amb Node.js, exposa APIs RESTful per a gestió de contingut, publicació d'esdeveniments i processament de dades, i s'encarrega de la integració frontend-backend i de les operacions de base de dades. La implementació alternativa en Symfony segueix el mateix enfocament modular.`,
         highlights: [
-          { icon: '✍️', title: 'CMS Personalitzat',            desc: 'Sistema de gestió de contingut complet construït des de zero — creació d\'articles, edició, pujada de medis i programació.' },
-          { icon: '🏷️', title: 'Sistema de Categories i Tags', desc: 'Organització de contingut jeràrquica amb categories, etiquetes i suggeriments d\'articles relacionats.' },
-          { icon: '🔍', title: 'Cerca de Text Complet',        desc: 'Cerca full-text de MySQL amb resultats destacats i filtratge per categoria, data i autor.' },
-          { icon: '📸', title: 'Galeria de Medis',             desc: 'Gestió de galeria d\'imatges amb càrrega diferida i visor lightbox per a fotografia cultural.' },
-          { icon: '👥', title: 'Suport Multi-Autor',           desc: 'Comptes de col·laboradors amb cua de moderació i flux d\'aprovació de l\'editor.' },
-          { icon: '📱', title: 'Disseny Responsiu',            desc: 'Maquetació mobile-first amb tipografia neta optimitzada per a lectura de llarg format.' }
+          { icon: '✍️', title: 'Gestió de Contingut',        desc: 'APIs RESTful i serveis backend per crear, editar i publicar contingut cultural.' },
+          { icon: '📅', title: 'Publicació d\'Esdeveniments', desc: 'Publicació de festes i esdeveniments tradicionals mitjançant endpoints dedicats.' },
+          { icon: '🗺️', title: 'Mapes amb Leaflet',          desc: 'Mapes interactius per localitzar tradicions, esdeveniments i llocs de Mataró.' },
+          { icon: '🧩', title: 'Arquitectura Modular',       desc: 'Components React reutilitzables i estructura modular que manté l\'aplicació mantenible.' },
+          { icon: '🔁', title: 'Implementació en Symfony',   desc: 'Una implementació alternativa del backend de la mateixa plataforma construïda amb Symfony.' },
+          { icon: '🔷', title: 'TypeScript',                 desc: 'Codi frontend tipat per a refactors més segurs i contractes més clars amb l\'API.' }
         ],
-        gallery_captions: { g1: 'Pàgina principal amb articles destacats', g2: 'Detall d\'article amb galeria de medis', g3: 'Arxiu de fotografia de festes locals', g4: 'Exploració de categories i arxiu' }
+        gallery_captions: { g1: 'Pàgina principal amb contingut destacat', g2: 'Detall de contingut', g3: 'Publicació d\'esdeveniments', g4: 'Mapa i exploració per ubicació' }
       }
     }
   },
+
+  /* ─────────────────────────────────────────
+     NEXORA
+  ───────────────────────────────────────── */
+  nexora: {
+    id: 'nexora',
+    year: '2026',
+    status: 'live',
+    tags: ['Next.js', 'React', 'TypeScript', 'Node.js', 'MongoDB'],
+    hero: 'https://nexoraplatform-alpha.vercel.app/games/covers/santes-tiles.png',
+    links: [
+      { label: 'Live Site', url: 'https://nexoraplatform-alpha.vercel.app/', icon: 'globe' }
+    ],
+    gallery: [
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/santes-tiles.png', captionKey: 'g1' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-runner.png', captionKey: 'g2' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-bros.png', captionKey: 'g3' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/image-songs/bequetero.webp', captionKey: 'g4' }
+    ],
+    tech: {
+      frontend: ['Next.js', 'React', 'TypeScript', 'Flutter'],
+      backend:  ['Node.js', 'MongoDB'],
+      tools:    ['Git / GitHub', 'Vercel']
+    },
+    i18n: {
+      en: {
+        title:        'Nexora',
+        subtitle:     'Browser Video Game Platform',
+        role:         'Full Stack Developer',
+        duration:     'Ongoing',
+        overview:     `NEXORA is a video game platform made in Mataró where players enjoy quick browser games, keep their records on their account and climb a leaderboard. It is free and nothing needs to be installed.\n\nThe catalogue turns local culture into play. Santes Tiles is a four-lane rhythm game with ten songs and imagery from Les Santes de Mataró, while Gegants Runner and Gegants Bros, both in development, bring the city's giants to an arcade runner and a classic platformer. I designed and built the whole platform on my own: design, frontend, backend and game logic.`,
+        challenge:    `The main challenge was building a complete platform alone, giving design, frontend, backend and game logic the same level of care. Each game also had to feel right: in Santes Tiles the notes must reach the impact zone exactly on the beat, and play had to work with both keyboard and touch screen.\n\nThe platform also had to stay light. Each game loads only when the player opens it, so the home page stays fast as the catalogue grows, and the whole site is available in five languages.`,
+        architecture: `The frontend is built with <code>Next.js</code>, React and TypeScript. Node.js and MongoDB handle accounts, saved records and the leaderboard.\n\nEach game is an independent module loaded on demand, which makes it simple to add new titles to the catalogue. The interface is translated into Catalan, Spanish, English, French and German.`,
+        highlights: [
+          { icon: '🎵', title: 'Santes Tiles',           desc: 'Four-lane rhythm game: press the key exactly when the note reaches the impact zone, with music and images from Les Santes de Mataró.' },
+          { icon: '🎶', title: '10 Songs',               desc: 'Ten songs with gralles and drums from the Mataró festival, each with its own difficulty and duration.' },
+          { icon: '🏆', title: 'Accounts & Leaderboard', desc: 'Free sign-up or guest play, records saved to your account and a ranking to climb.' },
+          { icon: '🪙', title: 'Nexora Coins & Store',   desc: 'Earn Nexora Coins and customise your profile in the store.' },
+          { icon: '🌍', title: 'Five Languages',         desc: 'Full interface in Catalan, Spanish, English, French and German.' },
+          { icon: '🚀', title: 'Growing Catalogue',      desc: 'Gegants Runner (arcade) and Gegants Bros (platformer) are in development, with more games on the way.' }
+        ],
+        gallery_captions: { g1: 'Santes Tiles, four-lane rhythm game', g2: 'Gegants Runner (in development)', g3: 'Gegants Bros (in development)', g4: 'El Bequetero, one of the ten songs' }
+      },
+      es: {
+        title:        'Nexora',
+        subtitle:     'Plataforma de Videojuegos en el Navegador',
+        role:         'Desarrollador Full Stack',
+        duration:     'En curso',
+        overview:     `NEXORA es una plataforma de videojuegos hecha en Mataró donde los jugadores disfrutan de partidas rápidas en el navegador, guardan sus récords en su cuenta y suben en un ránking. Es gratuita y no hay que instalar nada.\n\nEl catálogo convierte la cultura local en juego. Santes Tiles es un juego de ritmo de cuatro carriles con diez canciones e imágenes de Les Santes de Mataró, mientras que Gegants Runner y Gegants Bros, ambos en desarrollo, llevan los gigantes de la ciudad a un runner arcade y a un plataformas clásico. Diseñé y construí toda la plataforma yo solo: diseño, frontend, backend y lógica de juego.`,
+        challenge:    `El principal desafío fue construir una plataforma completa en solitario, dando el mismo cuidado al diseño, el frontend, el backend y la lógica de juego. Cada juego también tenía que sentirse bien: en Santes Tiles las notas deben llegar a la zona de impacto justo al compás, y se podía jugar tanto con teclado como con pantalla táctil.\n\nLa plataforma también tenía que mantenerse ligera. Cada juego se carga solo cuando el jugador lo abre, de modo que la página de inicio sigue siendo rápida a medida que crece el catálogo, y toda la web está disponible en cinco idiomas.`,
+        architecture: `El frontend está construido con <code>Next.js</code>, React y TypeScript. Node.js y MongoDB gestionan las cuentas, los récords guardados y el ránking.\n\nCada juego es un módulo independiente que se carga bajo demanda, lo que facilita añadir nuevos títulos al catálogo. La interfaz está traducida al catalán, español, inglés, francés y alemán.`,
+        highlights: [
+          { icon: '🎵', title: 'Santes Tiles',            desc: 'Juego de ritmo de cuatro carriles: pulsa la tecla justo cuando la nota llega a la zona de impacto, con música e imágenes de Les Santes de Mataró.' },
+          { icon: '🎶', title: '10 Canciones',            desc: 'Diez canciones con gralles y tambores de la fiesta de Mataró, cada una con su dificultad y duración.' },
+          { icon: '🏆', title: 'Cuentas y Ránking',       desc: 'Registro gratuito o partida como invitado, récords guardados en tu cuenta y un ránking al que subir.' },
+          { icon: '🪙', title: 'Nexora Coins y Tienda',   desc: 'Gana Nexora Coins y personaliza tu perfil en la tienda.' },
+          { icon: '🌍', title: 'Cinco Idiomas',           desc: 'Interfaz completa en catalán, español, inglés, francés y alemán.' },
+          { icon: '🚀', title: 'Catálogo en Crecimiento', desc: 'Gegants Runner (arcade) y Gegants Bros (plataformas) están en desarrollo, con más juegos en camino.' }
+        ],
+        gallery_captions: { g1: 'Santes Tiles, juego de ritmo de cuatro carriles', g2: 'Gegants Runner (en desarrollo)', g3: 'Gegants Bros (en desarrollo)', g4: 'El Bequetero, una de las diez canciones' }
+      },
+      ca: {
+        title:        'Nexora',
+        subtitle:     'Plataforma de Videojocs al Navegador',
+        role:         'Desenvolupador Full Stack',
+        duration:     'En curs',
+        overview:     `NEXORA és una plataforma de videojocs feta a Mataró on els jugadors gaudeixen de partides ràpides al navegador, guarden els seus rècords al compte i pugen en un rànquing. És gratuïta i no cal instal·lar res.\n\nEl catàleg converteix la cultura local en joc. Santes Tiles és un joc de ritme de quatre carrils amb deu cançons i imatges de Les Santes de Mataró, mentre que Gegants Runner i Gegants Bros, tots dos en desenvolupament, porten els gegants de la ciutat a un runner arcade i a un plataformes clàssic. Vaig dissenyar i construir tota la plataforma jo sol: disseny, frontend, backend i lògica de joc.`,
+        challenge:    `El principal repte va ser construir una plataforma completa en solitari, donant la mateixa cura al disseny, al frontend, al backend i a la lògica de joc. Cada joc també havia de sentir-se bé: a Santes Tiles les notes han d'arribar a la zona d'impacte just al compàs, i s'hi podia jugar tant amb teclat com amb pantalla tàctil.\n\nLa plataforma també havia de mantenir-se lleugera. Cada joc es carrega només quan el jugador l'obre, de manera que la pàgina d'inici continua sent ràpida a mesura que creix el catàleg, i tot el web està disponible en cinc idiomes.`,
+        architecture: `El frontend està construït amb <code>Next.js</code>, React i TypeScript. Node.js i MongoDB gestionen els comptes, els rècords guardats i el rànquing.\n\nCada joc és un mòdul independent que es carrega sota demanda, cosa que facilita afegir nous títols al catàleg. La interfície està traduïda al català, castellà, anglès, francès i alemany.`,
+        highlights: [
+          { icon: '🎵', title: 'Santes Tiles',          desc: 'Joc de ritme de quatre carrils: prem la tecla just quan la nota arriba a la zona d\'impacte, amb música i imatges de Les Santes de Mataró.' },
+          { icon: '🎶', title: '10 Cançons',            desc: 'Deu cançons amb gralles i tabals de la festa de Mataró, cadascuna amb la seva dificultat i durada.' },
+          { icon: '🏆', title: 'Comptes i Rànquing',    desc: 'Registre gratuït o partida com a convidat, rècords guardats al teu compte i un rànquing on pujar.' },
+          { icon: '🪙', title: 'Nexora Coins i Botiga', desc: 'Guanya Nexora Coins i personalitza el teu perfil a la botiga.' },
+          { icon: '🌍', title: 'Cinc Idiomes',          desc: 'Interfície completa en català, castellà, anglès, francès i alemany.' },
+          { icon: '🚀', title: 'Catàleg en Creixement', desc: 'Gegants Runner (arcade) i Gegants Bros (plataformes) estan en desenvolupament, amb més jocs en camí.' }
+        ],
+        gallery_captions: { g1: 'Santes Tiles, joc de ritme de quatre carrils', g2: 'Gegants Runner (en desenvolupament)', g3: 'Gegants Bros (en desenvolupament)', g4: 'El Bequetero, una de les deu cançons' }
+      }
+    }
+  },
+
+  
+  /* ─────────────────────────────────────────
+     ATLAS — HYBRID PROGRAMMING LANGUAGE
+  ───────────────────────────────────────── */
+  atlas: {
+    id: 'atlas',
+    year: '2026',
+    status: 'in-development',
+    tags: ['Atlas', 'Hybrid', 'Programming Language', 'Web', 'Apps', 'Games'],
+    hero: 'https://nexoraplatform-alpha.vercel.app/images/projects/hero-atlas.png',
+    links: [
+      { label: 'Live Site', url: '', icon: 'globe' }
+    ],
+    gallery: [
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/santes-tiles.png', captionKey: 'g1' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-runner.png', captionKey: 'g2' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/covers/gegants-bros.png', captionKey: 'g3' },
+      { url: 'https://nexoraplatform-alpha.vercel.app/games/image-songs/bequetero.webp', captionKey: 'g4' }
+    ],
+    tech: {
+      frontend: ['Ura', 'Atlas'],
+      backend:  ['Gea', 'Atlas'],
+    },
+    i18n: {
+      en: {
+        title: 'Atlas',
+        subtitle: 'Hybrid Programming Language',
+        role: 'Creator & Language Designer',
+        duration: 'Ongoing Development',
+        overview: `Atlas is an original hybrid programming language that I created with the goal of exploring a purer approach to programming. It is designed to provide a versatile way to develop different kinds of digital projects using a single language.
+
+Its intended applications include websites, software applications and video games. Atlas is an independent project focused on bringing these different development possibilities together.`,
+        challenge: `The main challenge behind Atlas is designing a hybrid programming language that follows a purer approach to programming while remaining versatile enough for different types of projects.
+
+The goal is to create a consistent programming experience that can adapt to web development, application development and video game creation.`,
+        architecture: `Atlas is an independently developed hybrid programming language. Its design is based on the idea of exploring a purer programming approach while supporting different development targets.
+
+The language is intended to be used for websites, applications and video games, bringing these possibilities together within one programming language.`,
+        highlights: [
+          {
+            icon: '🧬',
+            title: 'Hybrid Language',
+            desc: 'An original programming language designed around a hybrid approach.'
+          },
+          {
+            icon: '✨',
+            title: 'Purer Programming',
+            desc: 'Exploring a purer approach to writing and structuring code.'
+          },
+          {
+            icon: '🌐',
+            title: 'Web Development',
+            desc: 'Designed to support the creation of websites.'
+          },
+          {
+            icon: '📱',
+            title: 'Application Development',
+            desc: 'Intended for developing software applications.'
+          },
+          {
+            icon: '🎮',
+            title: 'Game Development',
+            desc: 'Designed to extend its possibilities to video game development.'
+          },
+          {
+            icon: '🚀',
+            title: 'Independent Creation',
+            desc: 'An original language created and developed as an independent project.'
+          }
+        ],
+        gallery_captions: {
+          g1: 'Atlas language overview',
+          g2: 'Programming with Atlas',
+          g3: 'Atlas development environment',
+          g4: 'Projects built with Atlas'
+        }
+      },
+
+      es: {
+        title: 'Atlas',
+        subtitle: 'Lenguaje de Programación Híbrido',
+        role: 'Creador y Diseñador del Lenguaje',
+        duration: 'Desarrollo en Curso',
+        overview: `Atlas es un lenguaje de programación híbrido original que he creado con el objetivo de explorar un enfoque más puro de la programación. Está diseñado para ofrecer una forma versátil de desarrollar diferentes tipos de proyectos digitales utilizando un único lenguaje.
+
+Sus aplicaciones previstas incluyen páginas web, aplicaciones de software y videojuegos. Atlas es un proyecto independiente centrado en reunir estas diferentes posibilidades de desarrollo.`,
+        challenge: `El principal reto de Atlas es diseñar un lenguaje de programación híbrido que siga un enfoque más puro de la programación y que, al mismo tiempo, mantenga la versatilidad necesaria para diferentes tipos de proyectos.
+
+El objetivo es crear una experiencia de programación coherente que pueda adaptarse al desarrollo web, al desarrollo de aplicaciones y a la creación de videojuegos.`,
+        architecture: `Atlas es un lenguaje de programación híbrido desarrollado de forma independiente. Su diseño se basa en la idea de explorar un enfoque de programación más puro y, al mismo tiempo, ofrecer soporte para diferentes objetivos de desarrollo.
+
+El lenguaje está pensado para utilizarse en páginas web, aplicaciones y videojuegos, reuniendo estas posibilidades en un mismo lenguaje de programación.`,
+        highlights: [
+          {
+            icon: '🧬',
+            title: 'Lenguaje Híbrido',
+            desc: 'Un lenguaje de programación original diseñado alrededor de un enfoque híbrido.'
+          },
+          {
+            icon: '✨',
+            title: 'Programación Más Pura',
+            desc: 'Explora un enfoque más puro para escribir y estructurar código.'
+          },
+          {
+            icon: '🌐',
+            title: 'Desarrollo Web',
+            desc: 'Diseñado para permitir la creación de páginas web.'
+          },
+          {
+            icon: '📱',
+            title: 'Desarrollo de Aplicaciones',
+            desc: 'Pensado para desarrollar aplicaciones de software.'
+          },
+          {
+            icon: '🎮',
+            title: 'Desarrollo de Videojuegos',
+            desc: 'Diseñado para ampliar sus posibilidades al desarrollo de videojuegos.'
+          },
+          {
+            icon: '🚀',
+            title: 'Creación Independiente',
+            desc: 'Un lenguaje original creado y desarrollado como proyecto independiente.'
+          }
+        ],
+        gallery_captions: {
+          g1: 'Descripción general del lenguaje Atlas',
+          g2: 'Programación con Atlas',
+          g3: 'Entorno de desarrollo de Atlas',
+          g4: 'Proyectos desarrollados con Atlas'
+        }
+      },
+
+      ca: {
+        title: 'Atlas',
+        subtitle: 'Llenguatge de Programació Híbrid',
+        role: 'Creador i Dissenyador del Llenguatge',
+        duration: 'Desenvolupament en Curs',
+        overview: `Atlas és un llenguatge de programació híbrid original que he creat amb l'objectiu d'explorar un enfocament més pur de la programació. Està dissenyat per oferir una manera versàtil de desenvolupar diferents tipus de projectes digitals utilitzant un únic llenguatge.
+
+Les seves aplicacions previstes inclouen pàgines web, aplicacions de programari i videojocs. Atlas és un projecte independent centrat a reunir aquestes diferents possibilitats de desenvolupament.`,
+        challenge: `El principal repte d'Atlas és dissenyar un llenguatge de programació híbrid que segueixi un enfocament més pur de la programació i que, alhora, mantingui la versatilitat necessària per a diferents tipus de projectes.
+
+L'objectiu és crear una experiència de programació coherent que es pugui adaptar al desenvolupament web, al desenvolupament d'aplicacions i a la creació de videojocs.`,
+        architecture: `Atlas és un llenguatge de programació híbrid desenvolupat de manera independent. El seu disseny es basa en la idea d'explorar un enfocament de programació més pur i, alhora, oferir suport per a diferents objectius de desenvolupament.
+
+El llenguatge està pensat per utilitzar-se en pàgines web, aplicacions i videojocs, reunint aquestes possibilitats en un mateix llenguatge de programació.`,
+        highlights: [
+          {
+            icon: '🧬',
+            title: 'Llenguatge Híbrid',
+            desc: "Un llenguatge de programació original dissenyat al voltant d'un enfocament híbrid."
+          },
+          {
+            icon: '✨',
+            title: 'Programació Més Pura',
+            desc: 'Explora un enfocament més pur per escriure i estructurar codi.'
+          },
+          {
+            icon: '🌐',
+            title: 'Desenvolupament Web',
+            desc: 'Dissenyat per permetre la creació de pàgines web.'
+          },
+          {
+            icon: '📱',
+            title: 'Desenvolupament d\'Aplicacions',
+            desc: 'Pensat per desenvolupar aplicacions de programari.'
+          },
+          {
+            icon: '🎮',
+            title: 'Desenvolupament de Videojocs',
+            desc: 'Dissenyat per ampliar les seves possibilitats al desenvolupament de videojocs.'
+          },
+          {
+            icon: '🚀',
+            title: 'Creació Independent',
+            desc: 'Un llenguatge original creat i desenvolupat com a projecte independent.'
+          }
+        ],
+        gallery_captions: {
+          g1: 'Descripció general del llenguatge Atlas',
+          g2: 'Programació amb Atlas',
+          g3: 'Entorn de desenvolupament d’Atlas',
+          g4: 'Projectes desenvolupats amb Atlas'
+        }
+      }
+    }
+  },
+
 
   /* ─────────────────────────────────────────
      TRAPLIFE
@@ -355,7 +625,7 @@ const PROJECTS_I18N = {
     id: 'traplife',
     year: '2023–2024',
     status: 'completed',
-    tags: ['Html, css', 'JavaScript'],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS'],
     hero: 'images/traplife.png',
     links: [
       { label: 'GitHub', url: 'https://github.com/DRAKEFISTFIRE/TrapLife', icon: 'github' }
@@ -367,7 +637,7 @@ const PROJECTS_I18N = {
       { url: 'https://drakefistfire.github.io/web/images/projectes/homeTrap.png', captionKey: 'g4' }
     ],
     tech: {
-      frontend: ['Html, css', 'JavaScript','Tailwind CSS'],
+      frontend: ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS']
     },
     i18n: {
       en: {
@@ -378,33 +648,17 @@ const PROJECTS_I18N = {
 
         overview: `TrapLife is a frontend web platform created for a GTA RolePlay community. The website serves as the main hub where players can find server information, community rules, guides, announcements, and direct access to the Discord server.
 
-      The project focused on delivering a modern, responsive, and immersive user experience that matched the visual identity of the RolePlay community while keeping navigation simple and accessible.`,
+The project focused on delivering a modern, responsive, and immersive user experience that matched the visual identity of the RolePlay community while keeping navigation simple and accessible.`,
 
         challenge: `The main challenge was designing a clear and engaging interface capable of organizing large amounts of community information without overwhelming users. Special attention was given to responsive design and user experience across desktop and mobile devices.`,
 
         architecture: `The project was built entirely on the frontend using HTML, CSS, JavaScript and Tailwind CSS. The structure was optimized for performance, responsiveness and maintainability, providing a fast and intuitive browsing experience.`,
 
         highlights: [
-          {
-            icon: 'ℹ️',
-            title: 'Server Information',
-            desc: 'Centralized information about the community, systems, factions and server features.'
-          },
-          {
-            icon: '📋',
-            title: 'Rules & Guidelines',
-            desc: 'Well-organized server rules and community standards for all players.'
-          },
-          {
-            icon: '📢',
-            title: 'Announcements',
-            desc: 'Updates, events and important community news displayed in a clear format.'
-          },
-          {
-            icon: '💬',
-            title: 'Discord Access',
-            desc: 'Direct access to the community Discord server from the website.'
-          }
+          { icon: 'ℹ️', title: 'Server Information', desc: 'Centralized information about the community, systems, factions and server features.' },
+          { icon: '📋', title: 'Rules & Guidelines', desc: 'Well-organized server rules and community standards for all players.' },
+          { icon: '📢', title: 'Announcements', desc: 'Updates, events and important community news displayed in a clear format.' },
+          { icon: '💬', title: 'Discord Access', desc: 'Direct access to the community Discord server from the website.' }
         ],
 
         gallery_captions: {
@@ -423,33 +677,17 @@ const PROJECTS_I18N = {
 
         overview: `TrapLife es una plataforma web desarrollada para una comunidad de GTA RolePlay. La página actúa como punto central donde los jugadores pueden consultar información del servidor, normativas, guías, anuncios y acceder directamente al servidor de Discord.
 
-      El proyecto estuvo enfocado exclusivamente en el desarrollo frontend, ofreciendo una experiencia moderna, responsive e inmersiva alineada con la identidad visual de la comunidad.`,
+El proyecto estuvo enfocado exclusivamente en el desarrollo frontend, ofreciendo una experiencia moderna, responsive e inmersiva alineada con la identidad visual de la comunidad.`,
 
         challenge: `El principal reto fue diseñar una interfaz clara y atractiva capaz de organizar una gran cantidad de información sin dificultar la navegación. Se priorizó la experiencia de usuario tanto en dispositivos móviles como en escritorio.`,
 
         architecture: `El proyecto fue desarrollado íntegramente en frontend utilizando HTML, CSS, JavaScript y Tailwind CSS. La estructura se optimizó para ofrecer rapidez, accesibilidad y una navegación intuitiva.`,
 
         highlights: [
-          {
-            icon: 'ℹ️',
-            title: 'Información del Servidor',
-            desc: 'Toda la información relevante de la comunidad, sistemas, facciones y características del servidor.'
-          },
-          {
-            icon: '📋',
-            title: 'Normativas',
-            desc: 'Sección dedicada a las reglas y normas que regulan la comunidad.'
-          },
-          {
-            icon: '📢',
-            title: 'Anuncios',
-            desc: 'Noticias, eventos y novedades publicadas para mantener informados a los jugadores.'
-          },
-          {
-            icon: '💬',
-            title: 'Acceso a Discord',
-            desc: 'Enlace directo para unirse y participar en la comunidad.'
-          }
+          { icon: 'ℹ️', title: 'Información del Servidor', desc: 'Toda la información relevante de la comunidad, sistemas, facciones y características del servidor.' },
+          { icon: '📋', title: 'Normativas', desc: 'Sección dedicada a las reglas y normas que regulan la comunidad.' },
+          { icon: '📢', title: 'Anuncios', desc: 'Noticias, eventos y novedades publicadas para mantener informados a los jugadores.' },
+          { icon: '💬', title: 'Acceso a Discord', desc: 'Enlace directo para unirse y participar en la comunidad.' }
         ],
 
         gallery_captions: {
@@ -468,33 +706,17 @@ const PROJECTS_I18N = {
 
         overview: `TrapLife és una plataforma web creada per a una comunitat de GTA RolePlay. La web funciona com a punt central on els jugadors poden consultar informació del servidor, normatives, guies, anuncis i accedir directament al servidor de Discord.
 
-      El projecte es va centrar exclusivament en el desenvolupament frontend, oferint una experiència moderna, responsive i immersiva adaptada a la identitat visual de la comunitat.`,
+El projecte es va centrar exclusivament en el desenvolupament frontend, oferint una experiència moderna, responsive i immersiva adaptada a la identitat visual de la comunitat.`,
 
         challenge: `El principal repte va ser dissenyar una interfície clara i atractiva capaç d'organitzar una gran quantitat d'informació sense complicar la navegació. Es va prioritzar l'experiència d'usuari tant en dispositius mòbils com en escriptori.`,
 
         architecture: `El projecte es va desenvolupar íntegrament en frontend utilitzant HTML, CSS, JavaScript i Tailwind CSS. L'estructura es va optimitzar per garantir rendiment, accessibilitat i una navegació intuïtiva.`,
 
         highlights: [
-          {
-            icon: 'ℹ️',
-            title: 'Informació del Servidor',
-            desc: 'Informació centralitzada sobre la comunitat, sistemes, faccions i característiques del servidor.'
-          },
-          {
-            icon: '📋',
-            title: 'Normatives',
-            desc: 'Apartat dedicat a les normes i regles de la comunitat.'
-          },
-          {
-            icon: '📢',
-            title: 'Anuncis',
-            desc: 'Novetats, esdeveniments i comunicats importants per als jugadors.'
-          },
-          {
-            icon: '💬',
-            title: 'Accés a Discord',
-            desc: 'Enllaç directe per unir-se a la comunitat i participar-hi.'
-          }
+          { icon: 'ℹ️', title: 'Informació del Servidor', desc: 'Informació centralitzada sobre la comunitat, sistemes, faccions i característiques del servidor.' },
+          { icon: '📋', title: 'Normatives', desc: 'Apartat dedicat a les normes i regles de la comunitat.' },
+          { icon: '📢', title: 'Anuncis', desc: 'Novetats, esdeveniments i comunicats importants per als jugadors.' },
+          { icon: '💬', title: 'Accés a Discord', desc: 'Enllaç directe per unir-se a la comunitat i participar-hi.' }
         ],
 
         gallery_captions: {
@@ -589,213 +811,140 @@ const PROJECTS_I18N = {
      LES SANTES
   ───────────────────────────────────────── */
   lessantes: {
-  id: 'lessantes',
-  year: '2025',
-  status: 'live',
-  tags: ['Web Design', 'UI/UX', 'Frontend', 'Accessibility'],
-  hero: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&q=85',
-  links: [
-    { label: 'Live Site', url: 'https://www.lessantes.cat/', icon: 'globe' },
-    { label: 'Mini Game', url: 'https://drakefistfire.github.io/web/joc.html', icon: 'gamepad' },
-    { label: 'School Post', url: 'https://mataro.escolapia.cat/2026/05/19/alumnes-de-daw-de-lescola-pia-mataro-presenten-a-lajuntament-una-proposta-de-redisseny-de-la-web-de-les-santes/', icon: 'gamepad' },
-    { label: 'Santes Post', url: 'https://www.lessantes.cat/posts/alumnes-de-daw-de-lescola-pia-mataro-presenten-a-lajuntament-una-proposta-de-redisseny-del-web-de-les-santes', icon: 'gamepad' }
+    id: 'lessantes',
+    year: '2025',
+    status: 'live',
+    tags: ['Web Design', 'UI/UX', 'Frontend', 'Accessibility'],
+    hero: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1600&q=85',
+    links: [
+      { label: 'Live Site', url: 'https://www.lessantes.cat/', icon: 'globe' },
+      { label: 'Mini Game', url: 'https://drakefistfire.github.io/web/joc.html', icon: 'gamepad' },
+      { label: 'School Post', url: 'https://mataro.escolapia.cat/2026/05/19/alumnes-de-daw-de-lescola-pia-mataro-presenten-a-lajuntament-una-proposta-de-redisseny-de-la-web-de-les-santes/', icon: 'gamepad' },
+      { label: 'Santes Post', url: 'https://www.lessantes.cat/posts/alumnes-de-daw-de-lescola-pia-mataro-presenten-a-lajuntament-una-proposta-de-redisseny-del-web-de-les-santes', icon: 'gamepad' }
+    ],
+    gallery: [
+      { url: 'https://drakefistfire.github.io/web/images/projectes/searcher.png', captionKey: 'g1' },
+      { url: 'https://drakefistfire.github.io/web/images/projectes/disseny.png', captionKey: 'g2' },
+      { url: 'https://drakefistfire.github.io/web/images/projectes/agenda.png', captionKey: 'g3' },
+      { url: 'https://drakefistfire.github.io/web/images/projectes/minisantes.png', captionKey: 'g4' }
+    ],
+    tech: {
+      frontend: ['HTML5', 'CSS3', 'JavaScript', 'GSAP', 'Responsive Design', 'Accessibility'],
+      tools: ['Figma', 'Lighthouse', 'axe Accessibility', 'Git']
+    },
+    i18n: {
+      en: {
+        title: 'Les Santes de Mataró',
+        subtitle: 'Official Les Santes Website Redesign',
+        role: 'UI/UX Designer & Frontend Developer',
+        duration: '2 months',
 
-  ],
-  gallery: [
-    { url: 'https://drakefistfire.github.io/web/images/projectes/searcher.png', captionKey: 'g1' },
-    { url: 'https://drakefistfire.github.io/web/images/projectes/disseny.png', captionKey: 'g2' },
-    { url: 'https://drakefistfire.github.io/web/images/projectes/agenda.png', captionKey: 'g3' },
-    { url: 'https://drakefistfire.github.io/web/images/projectes/minisantes.png', captionKey: 'g4' }
-  ],
-  tech: {
-    frontend: ['HTML5', 'CSS3', 'JavaScript', 'GSAP', 'Responsive Design', 'Accessibility'],
-    tools: ['Figma', 'Lighthouse', 'axe Accessibility', 'Git']
-  },
-  i18n: {
-    en: {
-      title: 'Les Santes de Mataró',
-      subtitle: 'Official Les Santes Website Redesign',
-      role: 'UI/UX Designer & Frontend Developer',
-      duration: '2 months',
-
-      overview: `This project focused on the redesign and frontend development of the official Les Santes website. The work covered the complete design process, including research, content analysis, information architecture, wireframing, prototyping, usability testing, visual redesign and implementation.
+        overview: `This project focused on the redesign and frontend development of the official Les Santes website. The work covered the complete design process, including research, content analysis, information architecture, wireframing, prototyping, usability testing, visual redesign and implementation.
 
 Several design proposals, iterations and validation phases were carried out before reaching the final solution. The objective was to improve navigation, accessibility and user experience while preserving the visual identity and cultural significance of Les Santes.
 
 In addition to the website redesign, I also designed and developed an interactive browser mini-game as part of the digital experience.`,
 
-      challenge: `One of the main challenges was reorganising a large amount of information into a clear structure for different audiences, including locals, visitors and mobile users during the festivities.
+        challenge: `One of the main challenges was reorganising a large amount of information into a clear structure for different audiences, including locals, visitors and mobile users during the festivities.
 
 The project required balancing tradition and modern UI/UX principles while maintaining accessibility and usability standards. Multiple iterations, feedback cycles and design refinements were applied before final implementation.`,
 
-      architecture: `The project was developed using HTML5, CSS3, JavaScript and GSAP. The process included research, wireframing, prototyping, visual design, frontend implementation, accessibility validation and performance optimisation.
+        architecture: `The project was developed using HTML5, CSS3, JavaScript and GSAP. The process included research, wireframing, prototyping, visual design, frontend implementation, accessibility validation and performance optimisation.
 
 Responsive design, interaction design and content hierarchy were key priorities to ensure a smooth experience across all devices.`,
 
-      highlights: [
-        {
-          icon: '🔍',
-          title: 'Research & Analysis',
-          desc: 'Analysis of the existing website, content structure review and identification of UX and accessibility issues.'
-        },
-        {
-          icon: '✏️',
-          title: 'Wireframes & Prototyping',
-          desc: 'Design of wireframes and interactive prototypes to validate structure and navigation before development.'
-        },
-        {
-          icon: '🧪',
-          title: 'Testing & Iteration',
-          desc: 'Multiple iterations based on usability feedback and continuous design refinement.'
-        },
-        {
-          icon: '🎨',
-          title: 'Visual Redesign',
-          desc: 'Modernisation of the interface while preserving the identity of Les Santes.'
-        },
-        {
-          icon: '♿',
-          title: 'Accessibility & Responsive Design',
-          desc: 'Improved accessibility, readability and responsive behaviour across devices.'
-        },
-        {
-          icon: '🎮',
-          title: 'Interactive Mini-Game',
-          desc: 'Custom browser mini-game designed and developed by me: https://drakefistfire.github.io/web/joc.html'
+        highlights: [
+          { icon: '🔍', title: 'Research & Analysis', desc: 'Analysis of the existing website, content structure review and identification of UX and accessibility issues.' },
+          { icon: '✏️', title: 'Wireframes & Prototyping', desc: 'Design of wireframes and interactive prototypes to validate structure and navigation before development.' },
+          { icon: '🧪', title: 'Testing & Iteration', desc: 'Multiple iterations based on usability feedback and continuous design refinement.' },
+          { icon: '🎨', title: 'Visual Redesign', desc: 'Modernisation of the interface while preserving the identity of Les Santes.' },
+          { icon: '♿', title: 'Accessibility & Responsive Design', desc: 'Improved accessibility, readability and responsive behaviour across devices.' },
+          { icon: '🎮', title: 'Interactive Mini-Game', desc: 'Custom browser mini-game designed and developed by me: https://drakefistfire.github.io/web/joc.html' }
+        ],
+
+        gallery_captions: {
+          g1: 'Research and UX analysis',
+          g2: 'Wireframes and structure exploration',
+          g3: 'Visual redesign and interface system',
+          g4: 'Final responsive implementation'
         }
-      ],
+      },
 
-      gallery_captions: {
-        g1: 'Research and UX analysis',
-        g2: 'Wireframes and structure exploration',
-        g3: 'Visual redesign and interface system',
-        g4: 'Final responsive implementation'
-      }
-    },
+      es: {
+        title: 'Les Santes de Mataró',
+        subtitle: 'Rediseño de la Web Oficial de Les Santes',
+        role: 'Diseñador UI/UX y Desarrollador Frontend',
+        duration: '2 meses',
 
-    es: {
-      title: 'Les Santes de Mataró',
-      subtitle: 'Rediseño de la Web Oficial de Les Santes',
-      role: 'Diseñador UI/UX y Desarrollador Frontend',
-      duration: '2 meses',
-
-      overview: `Este proyecto se centró en el rediseño y desarrollo frontend de la web oficial de Les Santes. El trabajo incluyó todo el proceso de diseño: investigación, análisis de contenido, arquitectura de información, wireframes, prototipado, pruebas de usabilidad, rediseño visual e implementación.
+        overview: `Este proyecto se centró en el rediseño y desarrollo frontend de la web oficial de Les Santes. El trabajo incluyó todo el proceso de diseño: investigación, análisis de contenido, arquitectura de información, wireframes, prototipado, pruebas de usabilidad, rediseño visual e implementación.
 
 Se realizaron varias iteraciones y validaciones antes de llegar a la solución final. El objetivo fue mejorar la navegación, la accesibilidad y la experiencia de usuario manteniendo la identidad cultural del proyecto.
 
 Además, se diseñó y desarrolló un minijuego interactivo como parte de la experiencia digital.`,
 
-      challenge: `Uno de los principales retos fue reorganizar una gran cantidad de información en una estructura clara para diferentes tipos de usuarios, incluyendo visitantes y usuarios móviles durante las fiestas.
+        challenge: `Uno de los principales retos fue reorganizar una gran cantidad de información en una estructura clara para diferentes tipos de usuarios, incluyendo visitantes y usuarios móviles durante las fiestas.
 
 El proyecto exigió equilibrar tradición y diseño moderno, manteniendo estándares de accesibilidad y usabilidad mediante múltiples iteraciones y mejoras continuas.`,
 
-      architecture: `El proyecto se desarrolló con HTML5, CSS3, JavaScript y GSAP. El proceso incluyó investigación, prototipado, diseño visual, desarrollo frontend, validación de accesibilidad y optimización de rendimiento.
+        architecture: `El proyecto se desarrolló con HTML5, CSS3, JavaScript y GSAP. El proceso incluyó investigación, prototipado, diseño visual, desarrollo frontend, validación de accesibilidad y optimización de rendimiento.
 
 Se priorizó la experiencia responsive y la jerarquía de contenido para garantizar una navegación fluida en todos los dispositivos.`,
 
-      highlights: [
-        {
-          icon: '🔍',
-          title: 'Investigación y análisis',
-          desc: 'Evaluación del sitio existente y detección de problemas de UX y accesibilidad.'
-        },
-        {
-          icon: '✏️',
-          title: 'Wireframes y prototipos',
-          desc: 'Diseño de estructuras y prototipos interactivos para validar la experiencia.'
-        },
-        {
-          icon: '🧪',
-          title: 'Pruebas e iteración',
-          desc: 'Mejoras continuas basadas en feedback de usabilidad.'
-        },
-        {
-          icon: '🎨',
-          title: 'Rediseño visual',
-          desc: 'Modernización del diseño manteniendo la identidad del proyecto.'
-        },
-        {
-          icon: '♿',
-          title: 'Accesibilidad y responsive',
-          desc: 'Optimización de accesibilidad y adaptación a dispositivos móviles.'
-        },
-        {
-          icon: '🎮',
-          title: 'Minijuego interactivo',
-          desc: 'Minijuego desarrollado por mí: https://drakefistfire.github.io/web/joc.html'
+        highlights: [
+          { icon: '🔍', title: 'Investigación y análisis', desc: 'Evaluación del sitio existente y detección de problemas de UX y accesibilidad.' },
+          { icon: '✏️', title: 'Wireframes y prototipos', desc: 'Diseño de estructuras y prototipos interactivos para validar la experiencia.' },
+          { icon: '🧪', title: 'Pruebas e iteración', desc: 'Mejoras continuas basadas en feedback de usabilidad.' },
+          { icon: '🎨', title: 'Rediseño visual', desc: 'Modernización del diseño manteniendo la identidad del proyecto.' },
+          { icon: '♿', title: 'Accesibilidad y responsive', desc: 'Optimización de accesibilidad y adaptación a dispositivos móviles.' },
+          { icon: '🎮', title: 'Minijuego interactivo', desc: 'Minijuego desarrollado por mí: https://drakefistfire.github.io/web/joc.html' }
+        ],
+
+        gallery_captions: {
+          g1: 'Análisis de investigación UX',
+          g2: 'Exploración de wireframes',
+          g3: 'Sistema visual y rediseño',
+          g4: 'Implementación responsive final'
         }
-      ],
+      },
 
-      gallery_captions: {
-        g1: 'Análisis de investigación UX',
-        g2: 'Exploración de wireframes',
-        g3: 'Sistema visual y rediseño',
-        g4: 'Implementación responsive final'
-      }
-    },
+      ca: {
+        title: 'Les Santes de Mataró',
+        subtitle: 'Redisseny del Web Oficial de Les Santes',
+        role: 'Dissenyador UI/UX i Desenvolupador Frontend',
+        duration: '2 mesos',
 
-    ca: {
-      title: 'Les Santes de Mataró',
-      subtitle: 'Redisseny del Web Oficial de Les Santes',
-      role: 'Dissenyador UI/UX i Desenvolupador Frontend',
-      duration: '2 mesos',
-
-      overview: `Aquest projecte es va centrar en el redisseny i desenvolupament frontend del web oficial de Les Santes. El treball va incloure tot el procés de disseny: recerca, anàlisi de contingut, arquitectura de la informació, wireframes, prototipat, proves d’usabilitat, redisseny visual i implementació.
+        overview: `Aquest projecte es va centrar en el redisseny i desenvolupament frontend del web oficial de Les Santes. El treball va incloure tot el procés de disseny: recerca, anàlisi de contingut, arquitectura de la informació, wireframes, prototipat, proves d’usabilitat, redisseny visual i implementació.
 
 Es van fer diverses iteracions i validacions abans d’arribar a la solució final. L’objectiu va ser millorar la navegació, l’accessibilitat i l’experiència d’usuari mantenint la identitat cultural del projecte.
 
 A més, es va desenvolupar un minijoc interactiu com a part de l’experiència digital.`,
 
-      challenge: `Un dels principals reptes va ser reorganitzar una gran quantitat d’informació en una estructura clara per a diferents tipus d’usuaris, incloent visitants i usuaris mòbils durant les festes.
+        challenge: `Un dels principals reptes va ser reorganitzar una gran quantitat d’informació en una estructura clara per a diferents tipus d’usuaris, incloent visitants i usuaris mòbils durant les festes.
 
 El projecte va requerir equilibrar tradició i disseny modern mantenint estàndards d’accessibilitat i usabilitat amb múltiples iteracions.`,
 
-      architecture: `El projecte es va desenvolupar amb HTML5, CSS3, JavaScript i GSAP. El procés va incloure recerca, prototipat, disseny visual, desenvolupament frontend, validació d’accessibilitat i optimització de rendiment.
+        architecture: `El projecte es va desenvolupar amb HTML5, CSS3, JavaScript i GSAP. El procés va incloure recerca, prototipat, disseny visual, desenvolupament frontend, validació d’accessibilitat i optimització de rendiment.
 
 Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir una experiència fluida en tots els dispositius.`,
 
-      highlights: [
-        {
-          icon: '🔍',
-          title: 'Recerca i anàlisi',
-          desc: 'Avaluació del lloc existent i detecció de problemes d’UX i accessibilitat.'
-        },
-        {
-          icon: '✏️',
-          title: 'Wireframes i prototips',
-          desc: 'Disseny d’estructures i prototips interactius per validar la navegació.'
-        },
-        {
-          icon: '🧪',
-          title: 'Proves i iteració',
-          desc: 'Millores contínues basades en feedback d’usabilitat.'
-        },
-        {
-          icon: '🎨',
-          title: 'Redisseny visual',
-          desc: 'Modernització del disseny mantenint la identitat del projecte.'
-        },
-        {
-          icon: '♿',
-          title: 'Accessibilitat i responsive',
-          desc: 'Optimització d’accessibilitat i adaptació a dispositius mòbils.'
-        },
-        {
-          icon: '🎮',
-          title: 'Minijoc interactiu',
-          desc: 'Minijoc desenvolupat per mi: https://drakefistfire.github.io/web/joc.html'
-        }
-      ],
+        highlights: [
+          { icon: '🔍', title: 'Recerca i anàlisi', desc: 'Avaluació del lloc existent i detecció de problemes d’UX i accessibilitat.' },
+          { icon: '✏️', title: 'Wireframes i prototips', desc: 'Disseny d’estructures i prototips interactius per validar la navegació.' },
+          { icon: '🧪', title: 'Proves i iteració', desc: 'Millores contínues basades en feedback d’usabilitat.' },
+          { icon: '🎨', title: 'Redisseny visual', desc: 'Modernització del disseny mantenint la identitat del projecte.' },
+          { icon: '♿', title: 'Accessibilitat i responsive', desc: 'Optimització d’accessibilitat i adaptació a dispositius mòbils.' },
+          { icon: '🎮', title: 'Minijoc interactiu', desc: 'Minijoc desenvolupat per mi: https://drakefistfire.github.io/web/joc.html' }
+        ],
 
-      gallery_captions: {
-        g1: 'Recerca i anàlisi UX',
-        g2: 'Exploració de wireframes',
-        g3: 'Sistema visual i disseny',
-        g4: 'Implementació responsive final'
+        gallery_captions: {
+          g1: 'Recerca i anàlisi UX',
+          g2: 'Exploració de wireframes',
+          g3: 'Sistema visual i disseny',
+          g4: 'Implementació responsive final'
+        }
       }
     }
   }
-}
 };
 
 
@@ -809,6 +958,16 @@ Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir 
   /* ── Helpers ──────────────────────────────── */
   function getLang() {
     return localStorage.getItem('portfolio-lang') || 'en';
+  }
+
+  /* Escape text for use inside an HTML attribute */
+  function escAttr(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
   }
 
   /* ── Resolve project + lang ───────────────── */
@@ -845,13 +1004,17 @@ Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir 
     const stLabel = st[lang] || st['en'];
 
     /* Links */
-    const linksLabels = { GitHub: 'GitHub', 'Live Site': { en: 'Live Site', es: 'Sitio en Vivo', ca: 'Lloc en Viu' } };
+    const linksLabels = {
+      'GitHub':      { en: 'GitHub',      es: 'GitHub',         ca: 'GitHub' },
+      'Live Site':   { en: 'Live Site',   es: 'Sitio en Vivo',  ca: 'Lloc en Viu' },
+      'Mini Game':   { en: 'Mini Game',   es: 'Minijuego',      ca: 'Minijoc' },
+      'School Post': { en: 'School Post', es: 'Noticia del Colegio', ca: 'Notícia de l\'Escola' },
+      'Santes Post': { en: 'Santes Post', es: 'Noticia de Les Santes', ca: 'Notícia de Les Santes' }
+    };
     const linksHTML = proj.links.map(l => {
-      const label = typeof linksLabels[l.label] === 'object'
-        ? (linksLabels[l.label][lang] || l.label)
-        : l.label;
+      const label = (linksLabels[l.label] && (linksLabels[l.label][lang] || linksLabels[l.label].en)) || l.label;
       return `
-        <a href="${l.url}" target="_blank" class="pd-link">
+        <a href="${l.url}" target="_blank" rel="noopener" class="pd-link">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
             ${l.icon === 'github'
               ? '<path d="M8 .5C3.86.5.5 3.86.5 8a7.5 7.5 0 005.14 7.14c.38.07.52-.16.52-.36v-1.26c-2.1.46-2.54-.92-2.54-.92-.34-.87-.84-1.1-.84-1.1-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.67 1.15 1.77.82 2.2.63.07-.49.26-.82.48-1.01-1.67-.19-3.43-.84-3.43-3.73 0-.82.29-1.5.78-2.02-.08-.19-.34-.96.07-2 0 0 .64-.2 2.1.78a7.3 7.3 0 013.82 0c1.46-.98 2.1-.78 2.1-.78.41 1.04.15 1.81.07 2 .49.52.78 1.2.78 2.02 0 2.9-1.76 3.54-3.44 3.72.27.23.51.7.51 1.41v2.09c0 .2.14.44.52.36A7.5 7.5 0 0015.5 8C15.5 3.86 12.14.5 8 .5z"/>'
@@ -904,12 +1067,12 @@ Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir 
       </div>
     `).join('');
 
-    /* Gallery */
+    /* Gallery (data attributes so apostrophes in captions never break the click handler) */
     const galleryHTML = proj.gallery.map((g, i) => {
       const caption = p.gallery_captions[g.captionKey] || '';
       return `
-        <div class="pd-gallery-item reveal" style="animation-delay:${i * 0.1}s" onclick="openLightbox('${g.url}','${caption}')">
-          <img src="${g.url}" alt="${caption}" loading="lazy"/>
+        <div class="pd-gallery-item reveal" style="animation-delay:${i * 0.1}s" data-url="${escAttr(g.url)}" data-caption="${escAttr(caption)}" onclick="openLightbox(this.dataset.url, this.dataset.caption)">
+          <img src="${g.url}" alt="${escAttr(caption)}" loading="lazy"/>
           <div class="pd-gallery-caption">${caption}</div>
           <div class="pd-gallery-zoom">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -921,7 +1084,7 @@ Es va prioritzar el disseny responsive i la jerarquia de contingut per garantir 
 
     /* Prose: convert newlines to paragraphs */
     function prose(text) {
-      return text.split('\n\n').map(block => `<p>${block}</p>`).join('');
+      return text.split('\n\n').map(block => `<p>${block.trim()}</p>`).join('');
     }
 
     /* ── Render HTML ──────────────────────── */
